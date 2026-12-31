@@ -90,6 +90,7 @@ restore-m7:       ## put the inherited app back to what the previous engineer le
 
 restore-m7-solution:  ## replace the app with the module 7 reference (fixed README, app/.env in place)
 	@rm -rf app && cp -R ../m7/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m7-solution"
 
 m7-ticketing:     ## start the sandbox ticketing API on port 8610 (Ctrl+C stops it)
@@ -104,11 +105,13 @@ m7-check:         ## check your module 7 work (the sandbox API and your app must
 .PHONY: restore-m8 restore-m8-solution m8-ticketing m8-migrate m8-clear m8-test m8-check
 restore-m8:       ## put the app and your module 8 files back to their starting state (your app/.env and logs go too)
 	@rm -rf app m8 && cp -R ../m8/start/app app && cp -R ../m8/start/work m8
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log
 	@echo "PASS restore-m8"
 
 restore-m8-solution:  ## replace the app and your module 8 files with the reference solution
 	@rm -rf app m8 && cp -R ../m8/solution/app app && cp -R ../m8/solution/work m8
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m8-solution"
 
 m8-ticketing:     ## start the sandbox ticketing API on port 8610 (Ctrl+C stops it)
@@ -130,11 +133,13 @@ m8-check:         ## check your module 8 work (the sandbox API and the database 
 .PHONY: restore-m9 restore-m9-solution m9-ticketing m9-migrate m9-app m9-test m9-check
 restore-m9:       ## put the app and your module 9 files back to their starting state (your app/.env and logs go too)
 	@rm -rf app m9 && cp -R ../m9/start/app app && cp -R ../m9/start/work m9
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log
 	@echo "PASS restore-m9"
 
 restore-m9-solution:  ## replace the app and your module 9 files with the reference solution
 	@rm -rf app m9 && cp -R ../m9/solution/app app && cp -R ../m9/solution/work m9
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m9-solution"
 
 m9-ticketing:     ## start the sandbox ticketing API on port 8610 (Ctrl+C stops it)
@@ -156,11 +161,13 @@ m9-check:         ## check your module 9 work (the sandbox API and the database 
 .PHONY: restore-m10 restore-m10-solution m10-mocks m10-migrate m10-app m10-test m10-check
 restore-m10:      ## put the app and your module 10 files back to their starting state (your app/.env and logs go too)
 	@rm -rf app m10 && cp -R ../m10/start/app app && cp -R ../m10/start/work m10
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log var/model.log
 	@echo "PASS restore-m10"
 
 restore-m10-solution:  ## replace the app and your module 10 files with the reference solution
 	@rm -rf app m10 && cp -R ../m10/solution/app app && cp -R ../m10/solution/work m10
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m10-solution"
 
 m10-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -183,11 +190,13 @@ m10-check:        ## check your module 10 work (the two mocks and the database m
 .PHONY: restore-m11 restore-m11-solution m11-mocks m11-migrate m11-app m11-test m11-check
 restore-m11:      ## put the app and your module 11 files back to their starting state (your app/.env and logs go too)
 	@rm -rf app m11 && cp -R ../m11/start/app app && cp -R ../m11/start/work m11
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log var/model.log
 	@echo "PASS restore-m11"
 
 restore-m11-solution:  ## replace the app and your module 11 files with the reference solution
 	@rm -rf app m11 && cp -R ../m11/solution/app app && cp -R ../m11/solution/work m11
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m11-solution"
 
 m11-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -211,11 +220,13 @@ m11-check:        ## check your module 11 work (the two mocks and the database m
 .PHONY: restore-m12 restore-m12-solution m12-mocks m12-migrate m12-test m12-check m12-holdout m12-reviewer
 restore-m12:      ## put the app and your module 12 files (evals/) back to their starting state (your app/.env, logs and evals/ go too)
 	@rm -rf app evals && cp -R ../m12/start/app app && cp -R ../m12/start/work evals
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log var/model.log
 	@echo "PASS restore-m12"
 
 restore-m12-solution:  ## replace the app and your module 12 files with the reference solution (it includes the held-out set)
 	@rm -rf app evals && cp -R ../m12/solution/app app && cp -R ../m12/solution/work evals
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m12-solution"
 
 m12-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -243,11 +254,13 @@ m12-reviewer:     ## (optional section) put the reviewer's labels for the dev se
 .PHONY: restore-m13 restore-m13-solution m13-mocks m13-migrate m13-app m13-test m13-check
 restore-m13:      ## put the app back to its module 13 starting state (your app/.env and logs go too)
 	@rm -rf app && cp -R ../m13/start/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log var/model.log
 	@echo "PASS restore-m13"
 
 restore-m13-solution:  ## replace the app with the module 13 reference solution
 	@rm -rf app && cp -R ../m13/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m13-solution"
 
 m13-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -271,11 +284,13 @@ m13-check:        ## check your module 13 work (the database and the two mocks m
 .PHONY: restore-m14 restore-m14-solution m14-mocks m14-migrate m14-app m14-test m14-check
 restore-m14:      ## put the app back to its module 14 starting state (your app/.env and logs go too)
 	@rm -rf app && cp -R ../m14/start/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/ticketing.log var/model.log
 	@echo "PASS restore-m14"
 
 restore-m14-solution:  ## replace the app with the module 14 reference solution
 	@rm -rf app && cp -R ../m14/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m14-solution"
 
 m14-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -300,12 +315,14 @@ m14-check:        ## check your module 14 work (the database and the two mocks m
 .PHONY: restore-m15 restore-m15-solution m15-mocks m15-migrate m15-app m15-test m15-check
 restore-m15:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 15 starting state (your app/.env and logs go too)
 	@rm -rf app evals release var/release && cp -R ../m15/start/app app && cp -R ../m15/start/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log
 	@echo "PASS restore-m15"
 
 restore-m15-solution:  ## replace the app and the release/ folder with the module 15 reference solution
 	@rm -rf app release && cp -R ../m15/solution/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m15-solution"
 
 m15-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -331,12 +348,14 @@ m15-check:        ## check your module 15 work (the database and the two mocks m
 .PHONY: restore-m16 restore-m16-solution m16-mocks m16-migrate m16-app m16-test m16-check
 restore-m16:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 16 starting state (your app/.env, logs and traces go too)
 	@rm -rf app evals release var/release && cp -R ../m16/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl
 	@echo "PASS restore-m16"
 
 restore-m16-solution:  ## replace the app with the module 16 reference solution
 	@rm -rf app && cp -R ../m16/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m16-solution"
 
 m16-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -363,6 +382,7 @@ m16-check:        ## check your module 16 work (the database and the two mocks m
 .PHONY: restore-m17 restore-m17-solution m17-mocks m17-migrate m17-app m17-test m17-check
 restore-m17:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 17 starting state (your app/.env, logs, traces and incident documents go too)
 	@rm -rf app evals release var/release && cp -R ../m17/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl
 	@rm -f deliverables/support/incident-initial.md deliverables/support/incident-recovery.md deliverables/support/pir.md
@@ -370,6 +390,7 @@ restore-m17:      ## put the app, your labelled cases (evals/) and the release/ 
 
 restore-m17-solution:  ## replace the app with the module 17 reference solution
 	@rm -rf app && cp -R ../m17/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m17-solution"
 
 m17-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -396,6 +417,7 @@ m17-check:        ## check your module 17 work (the database and the two mocks m
 .PHONY: restore-m18 restore-m18-solution m18-mocks m18-migrate m18-app m18-test m18-check
 restore-m18:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 18 starting state (your app/.env, logs, traces and your written documents go too)
 	@rm -rf app evals release var/release && cp -R ../m18/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl
 	@rm -f deliverables/support/rollout-plan.md deliverables/support/escalation-reply.md deliverables/support/incident-initial.md deliverables/support/incident-recovery.md deliverables/support/pir.md
@@ -403,6 +425,7 @@ restore-m18:      ## put the app, your labelled cases (evals/) and the release/ 
 
 restore-m18-solution:  ## replace the app with the module 18 reference solution
 	@rm -rf app && cp -R ../m18/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m18-solution"
 
 m18-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -430,6 +453,7 @@ m18-check:        ## check your module 18 work (the database and the two mocks m
 .PHONY: restore-m19 restore-m19-solution m19-mocks m19-migrate m19-app m19-test m19-check
 restore-m19:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 19 starting state (your app/.env, logs, traces and your written documents go too)
 	@rm -rf app evals release var/release && cp -R ../m19/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl
 	@rm -f deliverables/support/adoption-report.md deliverables/support/staged-comparison.md
@@ -437,6 +461,7 @@ restore-m19:      ## put the app, your labelled cases (evals/) and the release/ 
 
 restore-m19-solution:  ## replace the app with the module 19 reference solution
 	@rm -rf app && cp -R ../m19/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m19-solution"
 
 m19-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -465,6 +490,7 @@ m19-check:        ## check your module 19 work (the database and the two mocks m
 .PHONY: restore-m20 restore-m20-solution m20-mocks m20-migrate m20-app m20-test m20-check
 restore-m20:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 20 starting state (your app/.env, logs, traces and your written documents and assumptions go too)
 	@rm -rf app evals release var/release && cp -R ../m20/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl
 	@rm -f deliverables/support/assumptions.toml deliverables/support/recommendation.md deliverables/support/guarantee-reply.md
@@ -472,6 +498,7 @@ restore-m20:      ## put the app, your labelled cases (evals/) and the release/ 
 
 restore-m20-solution:  ## replace the app with the module 20 reference solution
 	@rm -rf app && cp -R ../m20/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m20-solution"
 
 m20-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -500,6 +527,7 @@ m20-check:        ## check your module 20 work (the database and the two mocks m
 .PHONY: restore-m21 restore-m21-solution m21-mocks m21-migrate m21-app m21-test m21-check
 restore-m21:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 21 starting state (your app/.env, logs, traces and your written runbook, ownership table and handover files go too)
 	@rm -rf app evals release var/release && cp -R ../m21/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl
 	@rm -rf deliverables/support/handover-pack
@@ -508,6 +536,7 @@ restore-m21:      ## put the app, your labelled cases (evals/) and the release/ 
 
 restore-m21-solution:  ## replace the app with the module 21 reference solution
 	@rm -rf app && cp -R ../m21/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m21-solution"
 
 m21-mocks:        ## start the sandbox ticketing API (8610) and the model endpoint with recorded answers (8613); Ctrl+C stops both
@@ -536,6 +565,7 @@ m21-check:        ## check your module 21 work (the database and the two mocks m
 .PHONY: restore-m22 restore-m22-solution m22-mocks m22-migrate m22-app m22-test m22-check
 restore-m22:      ## put the app, your labelled cases (evals/) and the release/ folder back to their module 22 starting state (your app/.env, logs, traces and your written profiles and product proposal go too)
 	@rm -rf app evals release var/release && cp -R ../m22/start/app app && cp -R ../m15/solution/release release
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@mkdir -p evals && cp -R ../m12/solution/work/dev evals/dev && cp -R ../m12/solution/work/regression evals/regression
 	@rm -f var/app.log var/ticketing.log var/model.log var/traces.jsonl var/reuse.log
 	@rm -rf deliverables/support/profiles
@@ -544,6 +574,7 @@ restore-m22:      ## put the app, your labelled cases (evals/) and the release/ 
 
 restore-m22-solution:  ## replace the app with the module 22 reference solution
 	@rm -rf app && cp -R ../m22/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m22-solution"
 
 m22-mocks:        ## start the sandbox ticketing API (8610), the carrier API (8611) and the model endpoint with recorded answers (8613); Ctrl+C stops all three
@@ -572,12 +603,14 @@ m22-check:        ## check your module 22 work (the database and the three mocks
 .PHONY: restore-m23 restore-m23-solution m23-mocks m23-test m23-check
 restore-m23:      ## put the app back to its module 23 starting state (your app/.env, logs, your interview log, profile, acceptance test, plan and self-assessment go too)
 	@rm -rf app && cp -R ../m23/start/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@rm -f var/app.log var/practical.log
 	@rm -rf deliverables/purchasing
 	@echo "PASS restore-m23"
 
 restore-m23-solution:  ## replace the app with the module 23 reference solution
 	@rm -rf app && cp -R ../m23/solution/app app
+	@[ -f app/.env ] || cp app/.env.example app/.env   # the public labs repository ships no .env; start from the example
 	@echo "PASS restore-m23-solution"
 
 m23-mocks:        ## start the practice ERP of customer pack three (8612); Ctrl+C stops it
