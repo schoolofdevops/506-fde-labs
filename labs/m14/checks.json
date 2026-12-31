@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "id": "m14-message-opens-the-lab",
+      "describe": "the security lead's message opens the lab: two tenants and a revoked user, internal articles, an article that carries an instruction, and who looked at what",
+      "run": "cd labs/fde-lab && uv run fde message support controls-review",
+      "assert": {
+        "matches": "Farah[\\s\\S]*tenant-b[\\s\\S]*internal[\\s\\S]*copied into our help center[\\s\\S]*who looked[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/controls-review.md is missing."
+    },
+    {
+      "id": "m14-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting gaps and the seed data pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m14.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m14-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the tests fail, another tenant and a revoked user get through, an analyst is shown the restricted article, the planted instruction gets through and the audit records show an allowed read where a refusal belongs",
+      "run": "labs/m14/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m14-controls: not yet right: tests, isolation, restricted, injection, audit"
+      },
+      "hint": "The starting files should fail every part of the core check. If one part passes, a file the learner writes already holds its answer: compare labs/m14/start with labs/m14/solution."
+    },
+    {
+      "id": "m14-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the sanitized trace) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m14/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_trace.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means app/authz/trace.py in the starting files is broken."
+    },
+    {
+      "id": "m14-start-tests-with-gaps-fail",
+      "describe": "the starting tests of the rules, the check on drafts and the injection cases fail: 6, 5 and 3, and the others still pass",
+      "run": "s=$(mktemp -d) && cp -R labs/m14/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_authz_rules.py app/tests/test_screen.py app/tests/test_injection.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^14 failed, 11 passed"
+      },
+      "hint": "14 tests should fail until the three rules and the draft check are written. A different count means a test or a starting function changed."
+    },
+    {
+      "id": "m14-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the isolation, the restricted article, the injection cases and the audit records all pass",
+      "run": "labs/m14/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m14-controls"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a request that was allowed when it should have been refused."
+    },
+    {
+      "id": "m14-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m14/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m14-controls"
+      },
+      "hint": "A check that passes once and fails once is not a check. Look for something the first run leaves behind (a revocation row, an approval, a note)."
+    },
+    {
+      "id": "m14-reference-tests-need-nothing-running",
+      "describe": "the pure test files of the reference pass with every service stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m14/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_authz_rules.py app/tests/test_screen.py app/tests/test_injection.py app/tests/test_trace.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests use no database and no endpoint: if one needs a service, it reads something it should be given."
+    },
+    {
+      "id": "m14-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": {
+        "contains": "SAME-AS-START"
+      },
+      "hint": "Run make restore-m14 from labs/fde-lab, then run this check again."
+    },
+    {
+      "id": "m14-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610, 8613 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 8613 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": {
+        "absent": "BUSY"
+      },
+      "hint": "Stop the process that holds the port (Ctrl+C in its terminal) and docker compose down in labs/fde-lab."
+    }
+  ]
+}

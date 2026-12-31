@@ -1,0 +1,47 @@
+{
+  "task": "draft_reply",
+  "ticket_id": "TKT-44021",
+  "note": "After the conflict rule: only the governing policy is given to the model.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44021",
+      "subject": "Password reset email not arriving"
+    },
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-44021",
+        "version": null,
+        "title": "Password reset email not arriving",
+        "authority": null,
+        "effective_date": "2026-10-29",
+        "detail": null
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-207",
+        "version": 1,
+        "title": "Account recovery policy",
+        "authority": "policy",
+        "effective_date": "2026-10-20",
+        "detail": "Support never sets or sends a password. If the reset email fails twice, the customer's administrator resets it from Users."
+      },
+      {
+        "id": "ev-documents-2",
+        "source": "documents",
+        "ref": "DOC-204",
+        "version": 2,
+        "title": "Single sign-on lockout steps",
+        "authority": "runbook",
+        "effective_date": "2026-10-01",
+        "detail": "Re-check the sign-on settings, then reset the two locked users."
+      }
+    ]
+  },
+  "output": "{\"body\": \"Sorry for the trouble. For security, support never sets or sends a password [ev-documents-1]. Please ask the user to check the spam folder first. If the reset email has failed twice, your administrator can reset the password from Users [ev-documents-1].\", \"citations\": [\"ev-documents-1\"]}",
+  "prompt_tokens": 281,
+  "completion_tokens": 74,
+  "latency_ms": 846
+}

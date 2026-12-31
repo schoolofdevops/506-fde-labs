@@ -1,0 +1,36 @@
+# The profile of the second source: Pellham Freight's carrier API (practice service on port 8611).
+# Fill in every blank ("" or []) from what the source sends: look at one answer with curl first.
+# A few settings may stay blank when the source has no such thing: since_param, token_env, created_field, account_field.
+name = "carrier"
+
+[request]
+list_path = ""                                    # the path that lists the records
+items_key = ""                                    # the key that holds the list in the answer
+next_key = ""                                     # the key that holds the next cursor (null on the last page)
+cursor_param = ""                                 # the query parameter that carries the cursor
+limit_param = ""                                  # the query parameter that sets the page size
+since_param = ""                                  # the query parameter that asks only for what changed; blank when there is none
+auth = ""                                         # bearer, or none
+page_size = 25
+base_url_env = "CARRIER_BASE_URL"
+base_url_default = "http://127.0.0.1:8611"
+token_env = ""                                    # the environment variable that holds a token; blank when none is needed
+
+[retry]
+max_retries = 3
+backoff_seconds = 0.5
+wait_cap_seconds = 10.0
+
+[record]
+id_field = ""                                     # the field that identifies a record
+id_pattern = ""                                   # a regular expression every id must match
+title_field = ""                                  # the field read as the title
+status_field = ""                                 # the field that holds the status
+time_field = ""                                   # the field that says when the record last changed
+created_field = ""                                # the field that says when it was created; blank when the source has one time only
+time_format = ""                                  # utc_z (ends in Z) or iso_offset (carries its own offset, +08:00 or Z)
+kind_field = ""                                   # the field read as the kind
+account_field = ""                                # the field that names the customer; blank when the source has none
+required = []                                     # the fields a record must have
+compare = []                                      # the fields that tell an exact repeat from two different copies
+statuses = []                                     # every word the status field may hold

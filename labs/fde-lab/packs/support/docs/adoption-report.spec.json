@@ -1,0 +1,48 @@
+{
+  "kind": "adoption-report",
+  "title": "Adoption and outcome report",
+  "fields": [
+    {
+      "label": "Question",
+      "hint": "What the report answers, in one or two sentences, and for whom"
+    },
+    {
+      "label": "Adoption",
+      "hint": "The adoption counts, each written as its two numbers, such as 3 of 9 eligible cases, with the denominator named. Say what an eligible case is here, and name the command they come from"
+    },
+    {
+      "label": "Outcome",
+      "hint": "The outcome counts from the comparison, each with its two numbers, such as 7 of 82 finished cases reopened. Say that the practice weeks are seeded practice data"
+    },
+    {
+      "label": "What this does not show",
+      "hint": "What the numbers cannot tell you: who was shown the draft, the size of the samples, why a pooled number and a split number can disagree"
+    },
+    {
+      "label": "Recommended staged comparison",
+      "hint": "Who is shown the assist in which week, what is compared in the same weeks, and which measures with which denominators. Name people and weeks"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns this report"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date you look again, as YYYY-MM-DD, and what you will look at"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    },
+    {
+      "pattern": "\\b(refus\\w* to (use|adopt|try)|resist\\w*|stubborn\\w*|untrained|poorly trained|not trained|ignor\\w* the (tool|assist|drafts?)|won'?t use|will not use|unwilling|failed to adopt|user error|bad habits|set in their ways)\\b",
+      "reason": "contains wording that blames the customer's team for not using the assist"
+    },
+    {
+      "pattern": "\\b(because of the (assist|drafts?|tool)|thanks to the (assist|drafts?|tool)|proves? (that )?the (assist|drafts?|tool) (works?|helps?|caused|reduces?|improves?|saves?))\\b",
+      "reason": "claims that the assist is the reason for a change, which a comparison of this kind cannot show"
+    }
+  ]
+}

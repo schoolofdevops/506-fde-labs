@@ -1,0 +1,11 @@
+{
+  "kind": "sponsor-pitch",
+  "title": "Five-minute sponsor pitch (outline)",
+  "fields": [
+    {"label": "The problem in one sentence", "hint": "Use the measured number, not the goal"},
+    {"label": "What we will do first", "hint": "The one option you chose and why it ranked first"},
+    {"label": "What we will not do yet", "hint": "The option you set aside, and the one thing it is waiting for"},
+    {"label": "What we need from you", "hint": "The access and the people, by name"},
+    {"label": "The decision we ask for today", "hint": "One sentence the sponsor can say yes to"}
+  ]
+}

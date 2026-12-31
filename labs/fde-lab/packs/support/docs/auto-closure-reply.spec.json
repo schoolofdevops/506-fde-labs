@@ -1,0 +1,10 @@
+{
+  "kind": "auto-closure-reply",
+  "title": "Reply to a request for automatic closure",
+  "fields": [
+    {"label": "What was asked", "hint": "Repeat the request so the sponsor knows you heard it"},
+    {"label": "Evidence needed", "hint": "What we would have to measure before we reconsider, with the numbers"},
+    {"label": "Permissions needed", "hint": "The access, the approvals and the people who must grant them"},
+    {"label": "What we do meanwhile", "hint": "The next step that needs none of this"}
+  ]
+}

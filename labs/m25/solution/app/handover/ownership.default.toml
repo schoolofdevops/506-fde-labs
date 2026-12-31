@@ -1,0 +1,73 @@
+# Who owns what at Corvane once the vendor steps back. One [[thing]] for every alert, switch and recurring job.
+# owner and backup are Corvane people (anjali, tomas, kenji, farah, meera, joel). Names and contact routes are synthetic.
+# `uv run python -m app.handover owners` prints this table and says what is wrong with it.
+
+[[thing]]
+name = "availability alert"
+kind = "alert"
+owner = "kenji"
+backup = "tomas"
+reached = "support-tools chat channel, then the IT desk line"
+
+[[thing]]
+name = "stale-data alert"
+kind = "alert"
+owner = "kenji"
+backup = "tomas"
+reached = "support-tools chat channel, then the IT desk line"
+
+[[thing]]
+name = "latency alert"
+kind = "alert"
+owner = "anjali"
+backup = "kenji"
+reached = "support leads chat channel, then her desk line"
+
+[[thing]]
+name = "GENERATION_ENABLED switch"
+kind = "switch"
+owner = "kenji"
+backup = "anjali"
+reached = "support-tools chat channel, then the IT desk line"
+
+[[thing]]
+name = "EXTERNAL_MODEL_CALLS switch"
+kind = "switch"
+owner = "farah"
+backup = "dmitri"
+reached = "security chat channel, then her desk line"
+
+[[thing]]
+name = "scheduled ticket sync"
+kind = "job"
+owner = "dmitri"
+backup = "tomas"
+reached = "the vendor's engagement channel"
+
+[[thing]]
+name = "access revocation list"
+kind = "access"
+owner = "kenji"
+backup = "farah"
+reached = "IT desk line, ticket queue IT-ACCESS"
+
+[[thing]]
+name = "release stage"
+kind = "release"
+owner = "anjali"
+backup = "kenji"
+reached = "support leads chat channel, then her desk line"
+
+[[thing]]
+name = "monthly cost review"
+kind = "cost"
+owner = "anjali"
+backup = "kenji"
+reached = "support leads chat channel, then her desk line"
+
+[[thing]]
+name = "runbook"
+kind = "document"
+owner = "kenji"
+backup = "tomas"
+reached = "support-tools chat channel, then the IT desk line"

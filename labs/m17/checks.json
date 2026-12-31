@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m17-message-opens-the-lab",
+      "describe": "the VP of support's message opens the lab: a timeline read from the traces, a list of tickets she can check, a way to stop it happening quietly again, and two short updates and a review with one owner for each follow-up",
+      "run": "cd labs/fde-lab && uv run fde message support incident",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*First, a timeline[\\s\\S]*Second, which tickets[\\s\\S]*Third, a way to stop it[\\s\\S]*one owner for each follow-up[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/incident.md is missing."
+    },
+    {
+      "id": "m17-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting gap, the sandbox switch and the document kinds pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m17.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m17-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the incident plays out and the timeline and the recovery work, and the tests, the list of affected tickets and the refusal of a draft do not yet",
+      "run": "labs/m17/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m17-incident: not yet right: tests, affected, refusal"
+      },
+      "hint": "The starting files should fail exactly these three parts. If another part fails, a supplied file is broken; if one of these passes, a file the learner writes already holds its answer: compare labs/m17/start with labs/m17/solution."
+    },
+    {
+      "id": "m17-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the timeline and the spans, the report, the privacy scan and the metric instruments) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m17/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_incident_timeline.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/incident/ or app/observe/ in the starting files is broken."
+    },
+    {
+      "id": "m17-start-rule-tests-fail",
+      "describe": "the starting tests of the two rules fail 5 of 10: the starting functions say yes to every draft and find no ticket",
+      "run": "s=$(mktemp -d) && cp -R labs/m17/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_incident_rules.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^5 failed, 5 passed"
+      },
+      "hint": "5 tests should fail until the two rules are written. A different count means a test or a starting function changed."
+    },
+    {
+      "id": "m17-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the timeline, the list of affected tickets, the switch, the recovery and the refusal all pass",
+      "run": "labs/m17/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m17-incident"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a failed sync with fewer than four list reads that answered 429."
+    },
+    {
+      "id": "m17-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m17/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m17-incident"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (the sandbox's 429 switched on, spans from the first run, a switched-off generation). Run: make m17-migrate and restart make m17-mocks."
+    },
+    {
+      "id": "m17-solution-pure-tests-pass",
+      "describe": "the pure reference tests (the two rules, the timeline, the health verdict, the spans, the report, the privacy scan and the metric instruments) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m17/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_incident_rules.py app/tests/test_incident_timeline.py app/tests/test_incident_health.py app/tests/test_observe_rules.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m17-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m17/start m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m1[567]/(start|solution)"
+      },
+      "hint": "Run: make restore-m17 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m17-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

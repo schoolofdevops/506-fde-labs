@@ -1,0 +1,11 @@
+{
+  "kind": "engineering-note",
+  "title": "Internal engineering note",
+  "fields": [
+    {"label": "Request", "hint": "What the customer asked for, and what they need"},
+    {"label": "Technical finding", "hint": "What the data showed, with numbers and order ids"},
+    {"label": "Risk", "hint": "What could make our result wrong"},
+    {"label": "Owner", "hint": "Who on our side owns the next step"},
+    {"label": "Next step", "hint": "The next engineering action"}
+  ]
+}

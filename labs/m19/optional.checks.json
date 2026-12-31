@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m19-solution-before-after",
+      "describe": "in the reference files the before-and-after view counts the practice weeks (the check counts them again from the file) and finds that the mix of case types changed most for how_to",
+      "run": "labs/m19/run_check.sh solution beforeafter",
+      "assert": {
+        "contains": "PASS m19-beforeafter"
+      },
+      "hint": "Read the FAIL line: it names the period whose counts differ from the file, or says the mix change was not found."
+    },
+    {
+      "id": "m19-solution-staged-comparison",
+      "describe": "in the reference files the staged comparison passes its check: it names who is shown the assist in which week, says each measure out of what, has a review date, and copies with blame wording or a claim of cause fail",
+      "run": "labs/m19/run_check.sh solution staged",
+      "assert": {
+        "contains": "PASS m19-staged"
+      },
+      "hint": "Read the FAIL line: it names the section that is empty, the missing weeks or names, or the missing date."
+    }
+  ]
+}

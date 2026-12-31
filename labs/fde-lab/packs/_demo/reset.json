@@ -1,0 +1,4 @@
+{
+  "fixtures": [{"from": "fixtures/seed.csv", "to": "var/_demo/seed.csv"}],
+  "services": []
+}

@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "id": "m13-message-opens-the-lab",
+      "describe": "the security lead's message opens the lab: outside model calls are off, nothing must leave, and a one-page decision is due",
+      "run": "cd labs/fde-lab && uv run fde message support late-restriction",
+      "assert": {
+        "matches": "Farah[\\s\\S]*Count what reaches[\\s\\S]*one-page decision[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/late-restriction.md is missing."
+    },
+    {
+      "id": "m13-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting gap and the documents pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m13.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m13-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the tests fail, a call still reaches the model endpoint with the switch off, the fixed workflow does not say the model was not asked, and there is no decision record",
+      "run": "labs/m13/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m13-architecture: not yet right: tests, guard, fallback, decision"
+      },
+      "hint": "The starting files should fail every part of the core check. If one part passes, a file the learner writes already holds its answer: compare labs/m13/start with labs/m13/solution."
+    },
+    {
+      "id": "m13-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the review facts) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m13/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_review.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means app/review in the starting files is broken."
+    },
+    {
+      "id": "m13-start-tests-with-gaps-fail",
+      "describe": "the starting tests of the egress rule and the guard fail: 8 and 5, and the one that allows a call still passes",
+      "run": "s=$(mktemp -d) && cp -R labs/m13/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_egress.py app/tests/test_model_guard.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^13 failed, 1 passed"
+      },
+      "hint": "13 tests should fail until decide() is written and complete() asks the guard. A different count means a test or a starting function changed."
+    },
+    {
+      "id": "m13-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the guard, the fallback and the decision record all pass",
+      "run": "labs/m13/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m13-architecture"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as the path that still sent a request with the switch off."
+    },
+    {
+      "id": "m13-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m13/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m13-architecture"
+      },
+      "hint": "A check that passes once and fails once is not a check. Look for something the first run leaves behind (a switch row, a model endpoint count)."
+    },
+    {
+      "id": "m13-reference-tests-need-nothing-running",
+      "describe": "the three test files of the reference pass with every service stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m13/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_egress.py app/tests/test_model_guard.py app/tests/test_review.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests use a stand-in endpoint and a stand-in for the switches: if one needs the database, it reads something it should be given."
+    },
+    {
+      "id": "m13-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": {
+        "contains": "SAME-AS-START"
+      },
+      "hint": "Run make restore-m13 from labs/fde-lab, then run this check again."
+    },
+    {
+      "id": "m13-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610, 8613 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 8613 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": {
+        "absent": "BUSY"
+      },
+      "hint": "Stop the process that holds the port (Ctrl+C in its terminal) and docker compose down in labs/fde-lab."
+    }
+  ]
+}

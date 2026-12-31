@@ -1,0 +1,26 @@
+{
+  "kind": "stakeholder-map",
+  "title": "Stakeholder map",
+  "fields": [
+    {
+      "label": "Decision maker",
+      "hint": "Who signs and owns the budget. One name and the fact that shows it"
+    },
+    {
+      "label": "Champion",
+      "hint": "Who wants this to work and will speak for it. One name and the fact that shows it"
+    },
+    {
+      "label": "Operator",
+      "hint": "Who runs the systems or uses the tool every day. One name and the fact that shows it"
+    },
+    {
+      "label": "Blocker",
+      "hint": "Who can stop the project. One name and the fact that shows it"
+    },
+    {
+      "label": "Support owner",
+      "hint": "Who answers when it breaks after you leave. One name and the fact that shows it"
+    }
+  ]
+}

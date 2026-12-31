@@ -1,0 +1,10 @@
+{
+  "kind": "deployment-comparison",
+  "title": "Deployment comparison",
+  "fields": [
+    {"label": "Vendor-hosted", "hint": "Application and model run at the vendor: who holds the data, what the customer's network must allow, one risk"},
+    {"label": "Customer-cloud", "hint": "Application and model run in the customer's cloud account: who operates it, who updates it, one risk"},
+    {"label": "Restricted-network", "hint": "Application runs inside a network with no outside route: where the model runs, what is lost, one risk"},
+    {"label": "Best fit for this customer", "choices": ["vendor-hosted", "customer-cloud", "restricted-network"]}
+  ]
+}

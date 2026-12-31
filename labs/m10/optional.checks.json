@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m10-search-comparison-starts-unfinished-and-ends-decided",
+      "describe": "the starting comparison has no ranked search and a blank decision; the reference scores both searches on the twenty tickets and names a decision with a reason",
+      "run": "labs/m10/run_check.sh start search; true; labs/m10/run_check.sh solution search",
+      "assert": { "matches": "FAIL m10-search[\\s\\S]*PASS m10-search" }
+    },
+    {
+      "id": "m10-search-numbers-are-the-ones-on-the-page",
+      "describe": "the reference comparison gives the counts the lab page prints",
+      "run": "s=$(mktemp -d) && cp -R labs/m10/solution/app $s/app && cp -R labs/m10/solution/work $s/m10 && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python m10/compare_search.py --json); rm -rf \"${s:?}\"",
+      "assert": { "contains": "{\"cases\": 20, \"keyword\": 11, \"ranked\": 19}" }
+    },
+    {
+      "id": "m10-live-notes-start-blank-and-end-filled",
+      "describe": "the starting notes on the live run are blank; the reference notes are filled in from a real run",
+      "run": "labs/m10/run_check.sh start live; true; labs/m10/run_check.sh solution live",
+      "assert": { "matches": "FAIL m10-live[\\s\\S]*PASS m10-live" }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "incident-initial",
+  "title": "Initial update",
+  "fields": [
+    {
+      "label": "Impact",
+      "hint": "Who and what is affected, in one or two plain sentences, and how you know. Say what you do not know yet in the next section"
+    },
+    {
+      "label": "What is known",
+      "hint": "What you have seen, in time order, and what you have done so far, such as the switch you turned off and what the analysts still have"
+    },
+    {
+      "label": "What is not known",
+      "hint": "What you cannot yet say, such as whether any reply went out from an affected draft, and what you need from the customer, or the words: nothing yet"
+    },
+    {
+      "label": "Next update time",
+      "hint": "When the next update will be sent, as a time or a condition"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

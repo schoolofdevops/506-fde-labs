@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "m3-transcript",
+      "describe": "the meeting transcript is served and holds the three agreed actions",
+      "run": "cd labs/fde-lab && uv run fde transcript shipments thursday-demo",
+      "assert": { "matches": "dock today[\\s\\S]*by Monday[\\s\\S]*short note" }
+    },
+    {
+      "id": "m3-scope-request",
+      "describe": "the out-of-scope request is served",
+      "run": "cd labs/fde-lab && uv run fde message shipments scope-request",
+      "assert": { "contains": "which release of your product" }
+    },
+    {
+      "id": "m3-notes-flow",
+      "describe": "empty notes are rejected, a reply with a promise is rejected, the reference notes pass, and the examples unlock only after the recap",
+      "run": "labs/m3/notes_check.sh",
+      "assert": { "contains": "PASS notes-flow" }
+    },
+    {
+      "id": "m3-reference-recap-has-names-and-dates",
+      "describe": "the reference recap gives each of the three actions a name and a date",
+      "run": "cat labs/m3/solution/recap.md",
+      "assert": { "matches": "Vikram[\\s\\S]*Rosa[\\s\\S]*today[\\s\\S]*Monday[\\s\\S]*Thursday" }
+    },
+    {
+      "id": "m3-bad-reply-rejected",
+      "describe": "a reply that promises a date is rejected for exactly that reason",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs $s/deliverables/shipments; cp -R labs/fde-lab/packs/shipments $s/packs/; cp labs/m3/bad/scope-reply.md $s/deliverables/shipments/; cd labs/fde-lab && FDE_LAB_ROOT=$s uv run fde doc check scope-reply shipments; rm -rf $s",
+      "assert": { "contains": "gives a delivery date" }
+    },
+    {
+      "id": "m3-kit-tests",
+      "describe": "the lab kit's own tests still pass",
+      "run": "cd labs/fde-lab && uv run pytest",
+      "assert": { "matches": "^\\d+ passed" }
+    }
+  ]
+}

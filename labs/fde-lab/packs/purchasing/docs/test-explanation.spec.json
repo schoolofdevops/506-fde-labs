@@ -1,0 +1,22 @@
+{
+  "kind": "test-explanation",
+  "title": "Explanation of the failing test",
+  "fields": [
+    {
+      "label": "What failed",
+      "hint": "The test that failed and the two values its assertion printed"
+    },
+    {
+      "label": "Why it failed",
+      "hint": "The cause: which field changed, what it looks like now, what the reader did with it"
+    },
+    {
+      "label": "The fix",
+      "hint": "What you changed in the reader, and with which value"
+    },
+    {
+      "label": "How I know",
+      "hint": "The test you wrote first, and what happens to the old answer"
+    }
+  ]
+}

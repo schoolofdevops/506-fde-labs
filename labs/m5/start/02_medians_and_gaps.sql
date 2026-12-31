@@ -1,0 +1,2 @@
+-- 02_medians_and_gaps
+-- Write one SELECT below and end it with a semicolon. The lab page tells you what to select.

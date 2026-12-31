@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m20-message-opens-the-lab",
+      "describe": "the VP of support's message opens the lab: the cost of one useful draft, what the hours are worth and whether any of it is money, and a range with a recommendation",
+      "run": "cd labs/fde-lab && uv run fde message support business-case",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*First, the cost of one useful draft[\\s\\S]*Second, what the hours are worth[\\s\\S]*Third, a range and a recommendation[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/business-case.md is missing."
+    },
+    {
+      "id": "m20-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting function, the model files and the document kinds pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m20.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m20-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the data loads and the figures beside the assumptions are right, and the tests, the model's cost per successful task and the recommendation document do not pass yet",
+      "run": "labs/m20/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m20-economics: not yet right: tests, model, report"
+      },
+      "hint": "The starting files should fail exactly these three parts. If another part fails, a supplied file is broken; if one of these passes, the file the learner writes already holds its answer: compare labs/m20/start with labs/m20/solution."
+    },
+    {
+      "id": "m20-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the model with a reference rule, the recorded and practice figures, the rate, funnel and comparison of module 19, the block order and report of module 18, the spans of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m20/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_economics_model.py app/tests/test_economics_measured.py app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_timeline.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/economics/ in the starting files is broken, or the practice file changed."
+    },
+    {
+      "id": "m20-start-rule-tests-fail",
+      "describe": "the starting rule tests fail 8 of 12: the starting function returns every digit, divides by zero and never refuses a count that is too small",
+      "run": "s=$(mktemp -d) && cp -R labs/m20/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_economics_rules.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^8 failed, 4 passed"
+      },
+      "hint": "8 tests should fail until cost_per_accepted is written. A different count means a test or the starting function changed."
+    },
+    {
+      "id": "m20-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the data, the recorded figures, the model, the sensitivity step and the recommendation all pass",
+      "run": "labs/m20/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m20-economics"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a figure the check worked out again that differs from what the command prints, or a document that quotes a figure the command does not print."
+    },
+    {
+      "id": "m20-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m20/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m20-economics"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (stored sessions, practice cases, a release stage, generation switched off). Run: make m20-migrate and restart make m20-mocks."
+    },
+    {
+      "id": "m20-solution-pure-tests-pass",
+      "describe": "the pure reference tests (the cost per successful task, the model, the recorded figures, the rate, funnel and comparison of module 19, the block order and report of module 18, the stale-copy rules of module 17, the spans and report of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m20/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_economics_rules.py app/tests/test_economics_model.py app/tests/test_economics_measured.py app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_rules.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_rules.py app/tests/test_incident_timeline.py app/tests/test_incident_health.py app/tests/test_observe_rules.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m20-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m20/start m20/solution m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m(1[5-9]|20)/(start|solution)"
+      },
+      "hint": "Run: make restore-m20 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m20-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

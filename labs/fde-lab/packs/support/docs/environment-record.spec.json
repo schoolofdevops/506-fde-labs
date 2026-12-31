@@ -1,0 +1,11 @@
+{
+  "kind": "environment-record",
+  "title": "Environment record",
+  "fields": [
+    {"label": "System of record", "hint": "Where the tickets really live, and whether this application keeps its own copy"},
+    {"label": "Deployment owner", "hint": "Who runs the machine the application runs on, and who answers when it breaks"},
+    {"label": "Credentials", "hint": "Every secret the application uses, who issued it, and where it is kept"},
+    {"label": "Network dependencies", "hint": "Every address and port the application listens on or calls"},
+    {"label": "Trust boundaries", "hint": "The same boundary names as in your data flow diagram, one bullet each"}
+  ]
+}

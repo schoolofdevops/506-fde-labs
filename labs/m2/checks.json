@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "id": "m2-kickoff-message",
+      "describe": "the customer's kickoff message is served",
+      "run": "cd labs/fde-lab && uv run fde message shipments kickoff",
+      "assert": { "contains": "predictive AI dashboard" }
+    },
+    {
+      "id": "m2-export-has-30-orders",
+      "describe": "the order export holds 30 orders",
+      "run": "tail -n +2 labs/fde-lab/packs/shipments/fixtures/orders_export.csv | wc -l",
+      "assert": { "matches": "^\\s*30\\s*$" }
+    },
+    {
+      "id": "m2-start-fails-all-four-parts",
+      "describe": "the starting files fail duplicates, reasons, priority and evidence",
+      "run": "cd labs/fde-lab && uv run python scripts/check_m2.py ../m2/start; true",
+      "assert": { "contains": "FAIL m2-queue: not yet right: duplicates, reasons, priority, evidence" }
+    },
+    {
+      "id": "m2-solution-passes",
+      "describe": "the reference solution passes all four parts",
+      "run": "cd labs/fde-lab && uv run python scripts/check_m2.py ../m2/solution",
+      "assert": { "contains": "PASS m2-queue" }
+    },
+    {
+      "id": "m2-solution-tests",
+      "describe": "the reference solution's ten tests pass",
+      "run": "cd labs/fde-lab && uv run pytest ../m2/solution",
+      "assert": { "contains": "10 passed" }
+    },
+    {
+      "id": "m2-report-counts",
+      "describe": "the reconciliation report skips 9 duplicates and finds 5 orders with a missing scan",
+      "run": "labs/m2/with_carrier.sh python reconcile.py",
+      "assert": { "matches": "duplicates skipped  9[\\s\\S]*missing_scan      5" }
+    },
+    {
+      "id": "m2-client-survives-429",
+      "describe": "the fault switch produces a 429 and the supplied client still returns every event",
+      "run": "labs/m2/client_retry_check.sh",
+      "assert": { "contains": "PASS client-retry" }
+    }
+  ]
+}

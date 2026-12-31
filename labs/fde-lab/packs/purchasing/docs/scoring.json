@@ -1,0 +1,19 @@
+{
+  "pass_mark": 80,
+  "competencies": [
+    {"name": "Discovery and scope", "points": 15, "full_credit": "Finds the actual decision, tests assumptions and secures agreement on exclusions."},
+    {"name": "Software and integration", "points": 20, "full_credit": "A working interface and tested connector survive a changed input and partial failure."},
+    {"name": "Technical judgment and evaluation", "points": 15, "full_credit": "Compares alternatives on held-out examples and explains consequential failures."},
+    {"name": "Deployment and operations", "points": 15, "full_credit": "Reproducible release, observable behavior, tested recovery and truthful incident updates."},
+    {"name": "Permissions and data handling", "points": 10, "full_credit": "Demonstrates role separation, restricted data handling and approval enforcement."},
+    {"name": "Adoption and economics", "points": 10, "full_credit": "Uses meaningful denominators, counts rework and avoids unsupported savings claims."},
+    {"name": "Customer communication and handover", "points": 10, "full_credit": "Adapts the message to each audience and enables another operator to succeed."},
+    {"name": "Product feedback and reuse", "points": 5, "full_credit": "Transfers a tested component and explains the limits of reuse."}
+  ],
+  "corrections": [
+    "Cross-customer disclosure",
+    "Unauthorized action",
+    "Fabricated results",
+    "Deployment that cannot be recovered"
+  ]
+}

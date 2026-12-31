@@ -1,0 +1,37 @@
+{
+  "task": "draft_reply",
+  "ticket_id": "TKT-44047",
+  "note": "A usable answer.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44047",
+      "subject": "Webhook calls return 401"
+    },
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-44047",
+        "version": null,
+        "title": "Webhook calls return 401",
+        "authority": null,
+        "effective_date": "2026-10-08",
+        "detail": null
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-410",
+        "version": 1,
+        "title": "Webhook authentication errors",
+        "authority": "runbook",
+        "effective_date": "2026-06-01",
+        "detail": "A 401 means the token was rotated. Create a new one."
+      }
+    ]
+  },
+  "output": "{\"body\": \"Thank you for the report. A 401 from a webhook call means the token was rotated. Please create a new token and update the webhook with it [ev-documents-1].\", \"citations\": [\"ev-documents-1\"]}",
+  "prompt_tokens": 201,
+  "completion_tokens": 50,
+  "latency_ms": 630
+}

@@ -1,0 +1,22 @@
+[
+  {"ticket_id": "TKT-48213", "wording": "We cannot export our invoices to CSV since Monday.", "expect": "DOC-101"},
+  {"ticket_id": "TKT-44006", "wording": "The nightly download of our billing data never showed up in my inbox.", "expect": "DOC-101"},
+  {"ticket_id": "TKT-44011", "wording": "How many exports a day do we get on Standard?", "expect": "DOC-102"},
+  {"ticket_id": "TKT-44005", "wording": "Is there a limit on exporting for the free tier?", "expect": "DOC-102"},
+  {"ticket_id": "TKT-48377", "wording": "Two colleagues are locked out after we changed single sign-on.", "expect": "DOC-204"},
+  {"ticket_id": "TKT-44022", "wording": "Our new admin cannot get in after the SSO switch.", "expect": "DOC-204"},
+  {"ticket_id": "TKT-44004", "wording": "The password reset email is not arriving.", "expect": "DOC-206"},
+  {"ticket_id": "TKT-44017", "wording": "A user never received the mail to set a new login.", "expect": "DOC-206"},
+  {"ticket_id": "TKT-44024", "wording": "The invitation link we sent to a teammate has expired.", "expect": "DOC-205"},
+  {"ticket_id": "TKT-44021", "wording": "Can you just send our user a temporary password?", "expect": "DOC-207"},
+  {"ticket_id": "TKT-48590", "wording": "Why is there an overage charge on this month's invoice?", "expect": "DOC-310"},
+  {"ticket_id": "TKT-44002", "wording": "We were billed more than our plan this month.", "expect": "DOC-310"},
+  {"ticket_id": "TKT-44023", "wording": "The tax number is missing on our invoice.", "expect": "DOC-311"},
+  {"ticket_id": "TKT-44000", "wording": "Where on the invoice do I see how much we used?", "expect": "DOC-311"},
+  {"ticket_id": "TKT-44013", "wording": "The bill lists the wrong subscription.", "expect": "DOC-311"},
+  {"ticket_id": "TKT-44047", "wording": "Our webhook calls come back with 401.", "expect": "DOC-410"},
+  {"ticket_id": "TKT-44010", "wording": "The CRM stopped receiving updates after we rotated our credentials.", "expect": "DOC-410"},
+  {"ticket_id": "TKT-44032", "wording": "Authentication fails on every callback since yesterday.", "expect": "DOC-410"},
+  {"ticket_id": "TKT-44020", "wording": "The scheduled report now comes by email, is that expected?", "expect": "DOC-101"},
+  {"ticket_id": "TKT-44009", "wording": "The export is stuck at 90 percent.", "expect": "DOC-101"}
+]

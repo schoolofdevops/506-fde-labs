@@ -1,0 +1,11 @@
+{
+  "kind": "agreement",
+  "title": "Agreement",
+  "fields": [
+    {"label": "Scope"},
+    {"label": "Commitment type", "choices": ["prototype", "proof_of_value", "pilot", "production"]}
+  ],
+  "forbid": [
+    {"pattern": "\\b20\\d\\d-\\d\\d-\\d\\d\\b", "reason": "contains a calendar date"}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "person": "tomas",
+  "name": "Tomas",
+  "role": "Support analyst at Corvane Software (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Walk me through one ticket and ask about the part you want to know."
+  ],
+  "facts": [
+    {
+      "id": "day",
+      "triggers": [
+        "day|morning|typical|queue"
+      ],
+      "answer": "I take tickets from the queue from nine to five. I close about 25 on a good day."
+    },
+    {
+      "id": "tools",
+      "triggers": [
+        "open|tab|tool|screen"
+      ],
+      "answer": "For one ticket I open the ticket system, the customer database for entitlements and the wiki of runbooks."
+    },
+    {
+      "id": "copy_time",
+      "after": [
+        "tools"
+      ],
+      "triggers": [
+        "copy|paste|evidence|minute|spend|long"
+      ],
+      "answer": "The reply takes me about five minutes to write. Finding and copying the evidence from those three places takes fifteen to twenty."
+    },
+    {
+      "id": "reopens",
+      "triggers": [
+        "reopen|again|repeat|wrong"
+      ],
+      "answer": "About one in ten comes back because I used an old runbook."
+    },
+    {
+      "id": "champion",
+      "triggers": [
+        "wish|useful|try|excited|automate"
+      ],
+      "answer": "I would try anything that puts the evidence on one screen. I have told Anjali so more than once."
+    },
+    {
+      "id": "operator",
+      "triggers": [
+        "access|login|locked|admin|keeps|keep"
+      ],
+      "answer": "Kenji keeps the three systems running. If I lose access, I ask him."
+    }
+  ]
+}

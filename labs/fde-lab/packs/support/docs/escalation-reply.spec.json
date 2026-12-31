@@ -1,0 +1,40 @@
+{
+  "kind": "escalation-reply",
+  "title": "Reply to the executive escalation",
+  "fields": [
+    {
+      "label": "Where things stand",
+      "hint": "The numbers from the report, written the way the report writes them, such as 4 of 9 sessions, and the command they come from"
+    },
+    {
+      "label": "What we found",
+      "hint": "What the sessions show, in terms of the page and the data. Say what the analysts' behaviour tells us about the tool"
+    },
+    {
+      "label": "What we propose",
+      "hint": "The change tested, the narrower rollout and who is shown the assist"
+    },
+    {
+      "label": "What we need from you",
+      "hint": "The one decision you ask for, and by when"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns the follow-up"
+    },
+    {
+      "label": "Next update date",
+      "hint": "The date of the next update, as YYYY-MM-DD"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    },
+    {
+      "pattern": "\\b(refus\\w* to (use|adopt|try)|resist\\w*|stubborn\\w*|untrained|poorly trained|not trained|ignor\\w* the (tool|assist|drafts?)|won'?t use|will not use|unwilling|failed to adopt|user error|bad habits|set in their ways)\\b",
+      "reason": "contains wording that blames the customer's team for not using the assist"
+    }
+  ]
+}

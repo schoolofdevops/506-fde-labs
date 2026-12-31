@@ -1,0 +1,22 @@
+{
+  "person": "dmitri",
+  "name": "Dmitri",
+  "role": "Product manager at Quillstone (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Ask me about what we can reuse from the Corvane work, or about what you are accountable for."
+  ],
+  "facts": [
+    {
+      "id": "reuse",
+      "topic": "what carries over",
+      "triggers": ["reuse|earlier|corvane|connector|profile|contract|carry"],
+      "answer": "From Corvane you have the reader, the profile file for a source and the contract tests that any source must pass. A new source needs its own profile, and the contract tests tell you whether it works."
+    },
+    {
+      "id": "accountable",
+      "topic": "what he expects at the end",
+      "triggers": ["accountable|expect|defend|review|end|deliver"],
+      "answer": "At the end you defend a recommendation to a sponsor, an engineer and me. I want to hear what you did, what is still unsafe or unknown, and what you would change with another week."
+    }
+  ]
+}

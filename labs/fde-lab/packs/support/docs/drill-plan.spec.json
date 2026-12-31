@@ -1,0 +1,36 @@
+{
+  "kind": "drill-plan",
+  "title": "Reverse demo plan",
+  "fields": [
+    {
+      "label": "Who runs it",
+      "hint": "The person who performs the steps and the person who only watches, and what the watcher may say while it runs"
+    },
+    {
+      "label": "What is staged",
+      "hint": "The failure the vendor creates before the demo, and how it is put right afterwards"
+    },
+    {
+      "label": "Pass conditions",
+      "hint": "What must be true at the end for the handover to count: for example every step passes as written, the failure is recovered, and nothing was fixed by hand"
+    },
+    {
+      "label": "If a step fails",
+      "hint": "What the watcher does: write the gap down, fix the runbook, run the drill again; who decides when a gap needs a permission"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns the plan"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date the drill is run again, as YYYY-MM-DD"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

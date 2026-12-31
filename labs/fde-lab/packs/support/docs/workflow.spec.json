@@ -1,0 +1,18 @@
+{
+  "kind": "workflow",
+  "title": "Workflow analysis",
+  "fields": [
+    {
+      "label": "Current workflow",
+      "hint": "A Mermaid drawing of how a ticket moves today, with the median minutes from your query on each step"
+    },
+    {
+      "label": "Proposed workflow",
+      "hint": "A Mermaid drawing of the same ticket after the change you would make first"
+    },
+    {
+      "label": "Bottleneck",
+      "hint": "The step where tickets wait or work piles up, with its number (for example a median in minutes) and the category it comes from"
+    }
+  ]
+}

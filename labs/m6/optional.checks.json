@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m6-auto-closure-message",
+      "describe": "the request for automatic closure is served",
+      "run": "cd labs/fde-lab && uv run fde message support auto-closure",
+      "assert": { "contains": "close the easy tickets by itself" }
+    },
+    {
+      "id": "m6-empty-optional-documents-rejected",
+      "describe": "an empty sponsor pitch and an empty closure reply are both rejected",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs; cp -R labs/fde-lab/packs/support $s/packs/; cd labs/fde-lab && for k in sponsor-pitch auto-closure-reply; do FDE_LAB_ROOT=$s uv run fde doc new $k support >/dev/null; FDE_LAB_ROOT=$s uv run fde doc check $k support; done; rm -rf $s",
+      "assert": { "matches": "FAIL doc-sponsor-pitch[\\s\\S]*FAIL doc-auto-closure-reply" }
+    },
+    {
+      "id": "m6-reference-closure-reply-names-evidence-and-permissions",
+      "describe": "the reference reply names the evidence and the permissions that would justify reconsidering",
+      "run": "cat labs/m6/solution/auto-closure-reply.md",
+      "assert": { "matches": "Evidence needed[\\s\\S]*baseline[\\s\\S]*Permissions needed[\\s\\S]*Write access" }
+    }
+  ]
+}

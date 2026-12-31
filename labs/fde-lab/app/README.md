@@ -1,0 +1,102 @@
+# Support ticket page
+
+A small web page that shows one support ticket and its history. It reads the ticket from the customer's
+ticketing system and writes a log line for every request.
+
+Written for the support team's pilot. Ask the team if anything here is unclear.
+
+## Run it
+
+Run these from the root of the lab repository (the folder that holds `app/`), with `uv`:
+
+    cp app/.env.example app/.env
+    uv run uvicorn app.main:app --port 8600
+
+Then open http://localhost:8600/tickets/TKT-48213
+
+The ticketing API must be running first (the sandbox is on port 8610).
+
+## Settings
+
+Each setting is an environment variable. `app/.env` fills in any the environment leaves out.
+`app/.env.example` lists them all.
+
+| Name | What it is |
+|---|---|
+| `TICKETING_BASE_URL` | Address of the ticketing API |
+| `TICKETING_API_TOKEN` | The token the ticketing API wants in the `Authorization` header |
+| `REQUEST_TIMEOUT_SECONDS` | How long to wait for the ticketing API, default 5 |
+| `APP_LOG_FILE` | The log file, default `var/app.log` |
+
+## Who is calling
+
+The page reads the caller from two headers, `X-Lab-User` and `X-Lab-Tenant`, in `app/identity.py` and nowhere
+else. If they are missing, the page assumes the analyst `tomas`. There is no sign-in: the headers are trusted as given.
+
+## Logs
+
+One JSON line per event, in the terminal and in `var/app.log`. Every line carries the `X-Correlation-ID` of the
+request. The ID is passed on to the ticketing API, which logs it too.
+
+## Connector (module 8)
+
+Copies tickets from the ticketing system into the app's own tables in the database schema `app`
+(`synced_tickets`, `sync_state`, `sync_runs`, `sync_quarantine`). Run it from `labs/fde-lab/`:
+
+    make db-up && make m8-migrate
+    uv run python -m app.connector sync            # incremental: starts at the saved position
+    uv run python -m app.connector sync --full     # every ticket again
+    uv run python -m app.connector report          # the report of the last run
+    uv run python -m app.connector quarantine      # records held back, and why
+
+Limits (page size, retries, waits) are in `app/settings.py`. The database address is `APP_DB_DSN`
+(default in `settings.py`: the lab database on port 5460, synthetic data).
+
+## Tests
+
+    uv run pytest app/tests
+
+## Layout
+
+    app/main.py        the web page and its routes
+    app/settings.py    settings
+    app/identity.py    who is calling
+    app/logs.py        the JSON log
+    app/clients/       code that calls other systems
+    app/connector/     the ticket connector: source.py (read), rules.py (check), store.py (write), sync.py (run)
+    app/templates/     the HTML
+
+## The model (module 10)
+
+The page suggests a category and a draft reply. One file, `app/ai/adapter.py`, calls the model endpoint. In the lab
+the endpoint on port 8613 answers from recordings. Every answer is checked in `app/ai/schema.py` before the page
+uses it, and `app/ai/policy.py` holds the rules a model cannot overrule.
+
+| Name | What it is |
+|---|---|
+| `MODEL_BASE_URL` | Address of the model endpoint, default `http://127.0.0.1:8613/v1` |
+| `MODEL_API_KEY` | The key the endpoint wants; the lab value is a placeholder |
+| `MODEL_NAME` | The model to ask for, default `recorded` |
+| `GENERATION_ENABLED` | `off` leaves the page with the evidence panel only |
+| `EXTERNAL_MODEL_CALLS` | `off` means nothing is sent to a model endpoint |
+
+Both switches can also be turned off while the app runs: `uv run python -m app.ai switch GENERATION_ENABLED off`.
+
+## Tools and the note action (module 11)
+
+`app/actions/` holds the read tools, the comparison of a fixed workflow with a model that chooses its lookups, and the
+one action that writes: a note in the ticketing sandbox. `app/actions/service.py` is the only way in. The REST routes
+under `/api` (`app/actions/api.py`), the command line (`uv run python -m app.actions`) and an MCP server all call it.
+
+| Rule | Where |
+|---|---|
+| Which tool requests are allowed | `app/actions/tools.py`, `check_call` |
+| How many lookups a model may ask for | `app/actions/lookup.py`, `MAX_STEPS` |
+| Whether an approval covers a request | `app/actions/approvals.py`, `check` |
+| What happens when a request is sent twice | `app/actions/note.py`, `previous` |
+
+| Name | What it is |
+|---|---|
+| `APPROVAL_TTL_SECONDS` | Seconds an approval can be used after it is asked for, default `900` |
+
+Identity is synthetic: the REST routes trust the `X-Lab-User` header and the MCP server trusts `LAB_USER`.

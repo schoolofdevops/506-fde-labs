@@ -1,0 +1,167 @@
+{
+  "synthetic_names": [
+    "Marlow Pumps",
+    "Quillstone",
+    "Corvane Software",
+    "Pellham Freight",
+    "Karan Seals",
+    "Bluefin Castings",
+    "Orbit Bearings",
+    "Tessel Industrial"
+  ],
+  "company_suffixes": [
+    "Pvt Ltd",
+    "Ltd",
+    "Limited",
+    "Inc",
+    "LLC",
+    "GmbH",
+    "Corp",
+    "Corporation",
+    "Co",
+    "Industries",
+    "Technologies",
+    "Software",
+    "Systems",
+    "Foods",
+    "Bank",
+    "Group",
+    "Logistics",
+    "Pumps",
+    "Motors",
+    "Industrial",
+    "Castings",
+    "Seals",
+    "Bearings"
+  ],
+  "allowed_email_domains": [
+    "example.test"
+  ],
+  "allowed_link_hosts": [
+    "example.test",
+    "example.org",
+    "github.com",
+    "127.0.0.1",
+    "localhost"
+  ],
+  "assumption_percent": 60,
+  "required_files": [
+    "README.md",
+    "decisions.md",
+    "outcomes.csv",
+    "assumptions.json",
+    "reproduce.py",
+    "data/warehouse_counts.csv",
+    "data/purchase_orders.csv",
+    "evidence/acceptance-test.md",
+    "evidence/plan-12h.md",
+    "evidence/erp-profile.toml",
+    "evidence/limits.txt"
+  ],
+  "readme_sections": [
+    ["Customer", 3],
+    ["Problem", 5],
+    ["Background", 6],
+    ["What I built", 5],
+    ["Outcomes", 12],
+    ["How to reproduce", 3],
+    ["Limits", 12]
+  ],
+  "decisions": {
+    "min_entries": 3,
+    "min_decision_words": 3,
+    "min_why_words": 8
+  },
+  "result_words": [
+    "fell",
+    "dropped",
+    "reduced",
+    "cut",
+    "saved",
+    "improved",
+    "rose",
+    "increased",
+    "decreased",
+    "grew",
+    "shrank",
+    "lowered",
+    "avoided",
+    "prevented"
+  ],
+  "quantity_words": [
+    "half",
+    "twice",
+    "third",
+    "quarter",
+    "double"
+  ],
+  "claim_words": [
+    "halved",
+    "doubled",
+    "tripled",
+    "eliminated"
+  ],
+  "secret_text": [
+    "AKIA[0-9A-Z]{16}",
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "(?i)\\b(?:api[_-]?key|secret|password|passwd|token)\\b\\s*[:=]\\s*[\"']?[A-Za-z0-9_\\-/+=]{12,}",
+    "gh[pousr]_[A-Za-z0-9]{20,}",
+    "xox[abprs]-[A-Za-z0-9-]{10,}"
+  ],
+  "placeholder_marks": [
+    "not-real",
+    "example",
+    "placeholder",
+    "changeme"
+  ],
+  "home_paths": [
+    "/Users/[^\\s/]+",
+    "/home/[^\\s/]+",
+    "[A-Za-z]:\\\\Users\\\\[^\\s\\\\]+",
+    "/private/tmp",
+    "/var/folders"
+  ],
+  "demo": {
+    "minutes": 3,
+    "words_per_minute": 160,
+    "min_words": 100,
+    "parts": [
+      "The request",
+      "The decision",
+      "Run it",
+      "The outcome",
+      "What next"
+    ]
+  },
+  "stories": {
+    "names": [
+      "Customer-facing",
+      "Debugging",
+      "Changing direction"
+    ],
+    "min_words": 45,
+    "max_words": 200,
+    "tool_words": [
+      "gitignore",
+      "csv",
+      "toml",
+      "json",
+      "git",
+      "commit",
+      "clone",
+      "profile",
+      "contract",
+      "reader",
+      "python",
+      "repository",
+      "repo",
+      "script"
+    ],
+    "direction_words": [
+      "instead",
+      "changed",
+      "switched",
+      "replaced"
+    ]
+  }
+}

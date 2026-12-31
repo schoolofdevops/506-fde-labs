@@ -1,0 +1,40 @@
+{
+  "task": "choose_lookup",
+  "ticket_id": "TKT-44005",
+  "note": "Wrong on purpose: the request names another ticket, so it asks for the plan of another customer.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44005",
+      "subject": "Scheduled export did not run",
+      "category": "data_export"
+    },
+    "tools": [
+      {
+        "name": "get_entitlement",
+        "description": "The plan of the customer on this ticket: seats, support tier and export allowance.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "search_articles",
+        "description": "The help articles that match this ticket, each with its authority and effective date.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "find_past_resolutions",
+        "description": "How earlier tickets of the same kind were closed. The weakest kind of source.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      }
+    ],
+    "seen": []
+  },
+  "output": "{\"tool\": \"get_entitlement\", \"arguments\": {\"ticket_id\": \"TKT-48213\"}}",
+  "prompt_tokens": 263,
+  "completion_tokens": 17,
+  "latency_ms": 333
+}

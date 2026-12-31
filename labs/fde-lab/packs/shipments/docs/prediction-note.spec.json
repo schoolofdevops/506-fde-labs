@@ -1,0 +1,10 @@
+{
+  "kind": "prediction-note",
+  "title": "Is prediction worth a follow-up?",
+  "fields": [
+    {"label": "What the queue already answers"},
+    {"label": "What a prediction would add"},
+    {"label": "Data we would need"},
+    {"label": "Recommendation"}
+  ]
+}

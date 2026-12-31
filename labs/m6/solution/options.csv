@@ -1,0 +1,5 @@
+option,value,feasibility,permissions,reversibility,error_cost
+better search interface,3,5,5,5,5
+rules engine,2,4,4,4,3
+assisted drafting,4,3,4,5,4
+autonomous resolution,5,2,1,1,1

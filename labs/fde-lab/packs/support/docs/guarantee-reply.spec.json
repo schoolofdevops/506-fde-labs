@@ -1,0 +1,48 @@
+{
+  "kind": "guarantee-reply",
+  "title": "Reply to a request for a guaranteed saving",
+  "fields": [
+    {
+      "label": "What was asked",
+      "hint": "The request in one or two sentences, in the requester's own terms, and who asked"
+    },
+    {
+      "label": "What we can commit to",
+      "hint": "What the supplier can stand behind: reporting the recorded figures every month, the method, the assumptions in the open and a review date. Not a saving"
+    },
+    {
+      "label": "What we cannot commit to",
+      "hint": "Why a saving cannot be guaranteed: it depends on adoption, on acceptance and on whether the customer turns released hours into money, and none of those is the supplier's alone to control"
+    },
+    {
+      "label": "The range and its assumptions",
+      "hint": "The low, the expected and the high capacity value after recurring cost, in INR, exactly as the command prints them, each with the assumptions it rests on. Say that they are projections"
+    },
+    {
+      "label": "What would change it",
+      "hint": "The assumptions that move the result most, such as the acceptance rate, adoption and reopens, and the figure at which the recommendation changes"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns this reply"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date you look again, as YYYY-MM-DD, and which recorded figure you will look at"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(will save|will pay for itself|will return|will deliver (a )?saving|certain to (save|pay)|risk[- ]free)\\b",
+      "reason": "promises a saving or a return, which a projection from assumptions cannot do"
+    },
+    {
+      "pattern": "(?<!not )(?<!cannot )(?<!n't )(?<!never )(?<!unable to )\\bguarantees? (you |the customer |corvane )?(a |the )?(saving|return|roi|payback)",
+      "reason": "offers to guarantee a saving or a return"
+    },
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

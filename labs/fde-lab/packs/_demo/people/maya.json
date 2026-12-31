@@ -1,0 +1,12 @@
+{
+  "person": "maya",
+  "name": "Maya",
+  "role": "Demo sponsor (synthetic)",
+  "fallback": ["I am not sure how to answer that. Could you ask it a different way?"],
+  "facts": [
+    {"id": "budget", "triggers": ["budget|cost|spend|money"], "answer": "Budget is 40 units for the whole pilot."},
+    {"id": "deadline", "triggers": ["deadline|due"], "answer": "The deadline is the 14th."},
+    {"id": "export", "triggers": ["export file", "file come|source|origin"], "answer": "The file comes from a legacy export that Sam's team runs every night."},
+    {"id": "signoff", "after": ["export"], "triggers": ["sign|approv|owner"], "answer": "Only Sam signs off the export."}
+  ]
+}

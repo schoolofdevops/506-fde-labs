@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m16-solution-browser",
+      "describe": "in the reference files a request without a traceparent leaves two traces under one correlation ID, and a request with it leaves one",
+      "run": "labs/m16/run_check.sh solution browser",
+      "assert": {
+        "contains": "PASS m16-browser"
+      },
+      "hint": "Read the FAIL line: it says which of the two requests gave the wrong number of traces."
+    },
+    {
+      "id": "m16-solution-metrics",
+      "describe": "in the reference files the page's metric instruments count the requests that were made",
+      "run": "labs/m16/run_check.sh solution metrics",
+      "assert": {
+        "contains": "PASS m16-metrics"
+      },
+      "hint": "Open http://127.0.0.1:8600/_lab/metrics while the page runs: an empty list means no request was counted."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m14-solution-replay",
+      "describe": "in the reference files a stale approval writes nothing and a note sent twice with one key is written once",
+      "run": "labs/m14/run_check.sh solution replay",
+      "assert": {
+        "contains": "PASS m14-replay"
+      },
+      "hint": "Read the FAIL line: it says whether the stale approval was accepted or the second send wrote a second note."
+    },
+    {
+      "id": "m14-solution-trace",
+      "describe": "in the reference files the sanitized trace of one request holds named fields only",
+      "run": "labs/m14/run_check.sh solution trace",
+      "assert": {
+        "contains": "PASS m14-trace"
+      },
+      "hint": "Read the FAIL line: it says whether the trace printed nothing for the request id or still holds a header or a key."
+    }
+  ]
+}

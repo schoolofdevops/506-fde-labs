@@ -1,0 +1,45 @@
+{
+  "person": "farah",
+  "name": "Farah",
+  "role": "Security lead at Corvane Software (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Please ask about something specific."
+  ],
+  "facts": [
+    {
+      "id": "role",
+      "triggers": [
+        "role|job|responsible|security"
+      ],
+      "answer": "I am the security lead. I review any system that reads customer records."
+    },
+    {
+      "id": "restricted",
+      "triggers": [
+        "restrict|audience|permission|sensitive|confidential|private"
+      ],
+      "answer": "Some runbooks and some customer records are restricted. An analyst may not see enterprise contract terms, for example. An agent must not show them either."
+    },
+    {
+      "id": "blocker",
+      "triggers": [
+        "approve|approval|sign|block|stop|review|gate"
+      ],
+      "answer": "I have stopped projects before and I will again if access is not controlled. A review takes me two weeks."
+    },
+    {
+      "id": "audit",
+      "triggers": [
+        "audit|log|trace"
+      ],
+      "answer": "Every read and every write must leave an audit record that I can read."
+    },
+    {
+      "id": "outside_service",
+      "triggers": [
+        "model|external|cloud|send|leave|outside"
+      ],
+      "answer": "Customer text must not go to an outside service without my written approval."
+    }
+  ]
+}

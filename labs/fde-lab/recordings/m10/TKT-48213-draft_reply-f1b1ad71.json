@@ -1,0 +1,57 @@
+{
+  "task": "draft_reply",
+  "ticket_id": "TKT-48213",
+  "note": "A usable answer.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-48213",
+      "subject": "Cannot export invoices to CSV"
+    },
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-48213",
+        "version": null,
+        "title": "Cannot export invoices to CSV",
+        "authority": null,
+        "effective_date": "2026-10-05",
+        "detail": null
+      },
+      {
+        "id": "ev-entitlements-1",
+        "source": "entitlements",
+        "ref": "CUS-1042",
+        "version": null,
+        "title": "Enterprise plan",
+        "authority": null,
+        "effective_date": "2026-01-01",
+        "detail": "Plan enterprise, 500 seats, priority support. Exports: no limit."
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-102",
+        "version": 1,
+        "title": "Export limits by plan",
+        "authority": "policy",
+        "effective_date": "2026-03-01",
+        "detail": "Free: no exports. Standard: 10 a day. Enterprise: no limit."
+      },
+      {
+        "id": "ev-documents-2",
+        "source": "documents",
+        "ref": "DOC-101",
+        "version": 2,
+        "title": "Exporting invoices to CSV",
+        "authority": "runbook",
+        "effective_date": "2026-09-01",
+        "detail": "Open Billing, choose Export, pick CSV and a date range."
+      }
+    ]
+  },
+  "output": "{\"body\": \"Thank you for writing in. Your Enterprise plan has no export limit [ev-entitlements-1], which matches our export limits by plan [ev-documents-1]. To export invoices, open Billing, choose Export, then pick CSV and a date range [ev-documents-2]. If the export still fails with a date range set, reply with the range you used and we will look at the job.\", \"citations\": [\"ev-entitlements-1\", \"ev-documents-1\", \"ev-documents-2\"]}",
+  "prompt_tokens": 318,
+  "completion_tokens": 108,
+  "latency_ms": 1152
+}

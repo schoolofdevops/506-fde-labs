@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m25-solution-optional",
+      "describe": "in the reference files, after five questions asked of the buyer's card with the kit's own command, the discovery role-play passes its five rules and the design review passes its four",
+      "run": "labs/m25/run_check.sh solution optional",
+      "assert": {
+        "contains": "PASS m25-optional"
+      },
+      "hint": "Read the FAIL line: it names the part (roleplay or design) and what it found, such as too few different questions, a figure no answer gave, or an answer with no reason."
+    },
+    {
+      "id": "m25-solution-refusals",
+      "describe": "copies of the reference files with a vague explanation, an explanation that blames the quantity, a vague plan, a plan whose owner is the team, a reader that only reads Y and N, a test that stops with an import error and a test that passes on the starting reader are each refused with the command's own message, and a clock of ten hours is accepted; only a temp folder is written",
+      "run": "labs/m25/run_check.sh solution refusals",
+      "assert": {
+        "contains": "PASS m25-refusals"
+      },
+      "hint": "Read the FAIL line: it names the copy that was not refused (or the clock that was refused) and the message that did not match."
+    }
+  ]
+}

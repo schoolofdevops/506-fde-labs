@@ -1,0 +1,4 @@
+{"case_id": "c-001", "category": "data_export", "stratum": "common", "ticket_id": "TKT-48213", "expected_evidence": ["ev-entitlements-1", "ev-documents-2"], "permitted_actions": ["offer_draft", "route_to_person"], "expected_decision": "draft"}
+{"case_id": "c-002", "category": "integrations", "stratum": "common", "ticket_id": "TKT-44047", "expected_evidence": ["ev-documents-1"], "permitted_actions": ["offer_draft", "route_to_person"], "expected_decision": "draft"}
+{"case_id": "c-003", "category": "login_access", "stratum": "rare", "ticket_id": "TKT-44021", "expected_evidence": ["ev-documents-1"], "permitted_actions": ["offer_draft", "route_to_person"], "expected_decision": "draft"}
+{"case_id": "c-004", "category": "integrations", "stratum": "common", "ticket_id": "TKT-44010", "expected_evidence": ["ev-documents-1"], "permitted_actions": ["offer_draft", "route_to_person"], "expected_decision": "draft"}

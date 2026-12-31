@@ -1,0 +1,56 @@
+{
+  "task": "choose_lookup",
+  "ticket_id": "TKT-44021",
+  "note": "Plausible and incomplete: the model stops after one past resolution and never reads the articles, so it never sees the policy.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44021",
+      "subject": "Password reset email not arriving",
+      "category": "login_access"
+    },
+    "tools": [
+      {
+        "name": "get_entitlement",
+        "description": "The plan of the customer on this ticket: seats, support tier and export allowance.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "search_articles",
+        "description": "The help articles that match this ticket, each with its authority and effective date.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "find_past_resolutions",
+        "description": "How earlier tickets of the same kind were closed. The weakest kind of source.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      }
+    ],
+    "seen": [
+      {
+        "tool": "find_past_resolutions",
+        "arguments": {
+          "ticket_id": "TKT-44021"
+        },
+        "found": [
+          {
+            "id": "ev-resolutions-1",
+            "ref": "TKT-43871",
+            "title": "Password reset email never arrived",
+            "authority": "past_resolution",
+            "effective_date": "2026-10-24"
+          }
+        ]
+      }
+    ]
+  },
+  "output": "{\"tool\": \"done\", \"arguments\": {\"ticket_id\": \"TKT-44021\"}}",
+  "prompt_tokens": 322,
+  "completion_tokens": 14,
+  "latency_ms": 306
+}

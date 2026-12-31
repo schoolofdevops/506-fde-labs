@@ -1,0 +1,22 @@
+{
+  "kind": "design-review",
+  "title": "System design review",
+  "fields": [
+    {
+      "label": "When the ERP changes an answer",
+      "hint": "The ERP sends a field in a new form and a test of yours fails. How does your design find out, and what do you do before a customer sees a wrong number? 30 to 150 words, with a reason, what could go wrong, and a file of yours"
+    },
+    {
+      "label": "Where reuse stops",
+      "hint": "What of this engagement would you take to another customer, and what would you leave behind? Give a reason, say what could go wrong, and name a file of yours"
+    },
+    {
+      "label": "When the ERP is down",
+      "hint": "The ERP does not answer for an hour. What does the buyer see, and what could go wrong? Give a reason for the choice"
+    },
+    {
+      "label": "A second plant",
+      "hint": "The customer opens a second plant with its own ERP. What do you copy, what do you change and what do you test first? Give a reason and say what could go wrong"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "ownership",
+  "title": "Who owns what in three postings",
+  "fields": [
+    {"label": "Code", "style": "line", "section": "Posting A"},
+    {"label": "Go-live", "style": "line", "section": "Posting A"},
+    {"label": "Support", "style": "line", "section": "Posting A"},
+    {"label": "Expansion", "style": "line", "section": "Posting A"},
+    {"label": "Ask in the interview", "style": "line", "section": "Posting A"},
+    {"label": "Code", "style": "line", "section": "Posting B"},
+    {"label": "Go-live", "style": "line", "section": "Posting B"},
+    {"label": "Support", "style": "line", "section": "Posting B"},
+    {"label": "Expansion", "style": "line", "section": "Posting B"},
+    {"label": "Ask in the interview", "style": "line", "section": "Posting B"},
+    {"label": "Code", "style": "line", "section": "Posting C"},
+    {"label": "Go-live", "style": "line", "section": "Posting C"},
+    {"label": "Support", "style": "line", "section": "Posting C"},
+    {"label": "Expansion", "style": "line", "section": "Posting C"},
+    {"label": "Ask in the interview", "style": "line", "section": "Posting C"}
+  ]
+}

@@ -1,0 +1,7 @@
+doc_id,version,title,effective_date,authority
+DOC-101,1,Exporting invoices to CSV,2026-01-15,runbook
+DOC-101,2,Exporting invoices to CSV,2026-09-01,runbook
+DOC-101,3,Exporting invoices to CSV,2026-10-20,runbook
+DOC-204,1,Single sign-on lockout steps,2026-02-10,runbook
+DOC-204,2,Single sign-on lockout steps,2026-10-01,runbook
+DOC-310,1,Overage charges policy,2026-03-01,policy

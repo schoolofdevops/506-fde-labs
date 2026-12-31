@@ -1,0 +1,45 @@
+{
+  "person": "kenji",
+  "name": "Kenji",
+  "role": "IT administrator at Corvane Software (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Please ask about something specific."
+  ],
+  "facts": [
+    {
+      "id": "role",
+      "triggers": [
+        "role|job|responsible|administer"
+      ],
+      "answer": "I administer the ticket system, the customer database and the wiki. I am the only one with admin rights on all three."
+    },
+    {
+      "id": "systems",
+      "triggers": [
+        "system|api|export"
+      ],
+      "answer": "The ticket system has an API. The customer database is a SQL database. The wiki is read from a shared folder."
+    },
+    {
+      "id": "sandbox_only",
+      "triggers": [
+        "access|production|sandbox|test|write|read|connect|credential"
+      ],
+      "answer": "This week I can give you a sandbox copy that accepts writes, and a read-only export of the tickets. Nothing in production until Farah signs the access request."
+    },
+    {
+      "id": "runs",
+      "triggers": [
+        "run|operate|restart|refresh|rollback|roll"
+      ],
+      "answer": "I run the nightly export. I would be the one to refresh or roll back anything you add, and the call comes to me if it breaks at night."
+    },
+    {
+      "id": "change_process",
+      "triggers": [
+        "change|approval|release|process"
+      ],
+      "answer": "Changes to production need a change request. The board meets on Tuesdays."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "id": "m6-pilot-request",
+      "describe": "the sponsor's message opens the lab and repeats the 50% figure",
+      "run": "cd labs/fde-lab && uv run fde message support pilot-request",
+      "assert": { "matches": "resolves half of our tickets[\\s\\S]*50%" }
+    },
+    {
+      "id": "m6-start-table-refused",
+      "describe": "the starting options table has an empty row and is refused",
+      "run": "cd labs/fde-lab && uv run python scripts/score_options.py ../m6/start/options.csv",
+      "assert": { "contains": "FAIL options" }
+    },
+    {
+      "id": "m6-ceo-view-ranks-autonomous-first",
+      "describe": "scored as the CEO would, autonomous resolution ranks first",
+      "run": "cd labs/fde-lab && uv run python scripts/score_options.py ../m6/solution/options-ceo.csv",
+      "assert": { "matches": "1\\s+autonomous resolution[\\s\\S]*PASS options" }
+    },
+    {
+      "id": "m6-discovery-view-ranks-search-first",
+      "describe": "scored with what discovery found, the search interface ranks first and autonomous resolution is last and blocked",
+      "run": "cd labs/fde-lab && uv run python scripts/score_options.py ../m6/solution/options.csv",
+      "assert": { "matches": "1\\s+better search interface[\\s\\S]*4\\s+autonomous resolution[\\s\\S]*blocked" }
+    },
+    {
+      "id": "m6-pilot-flow",
+      "describe": "in a scratch copy: an empty agreement and a promised percentage are rejected, the reference passes, the combined check passes",
+      "run": "labs/m6/pilot_check.sh",
+      "assert": { "contains": "PASS pilot-flow" }
+    },
+    {
+      "id": "m6-bad-agreement-rejected",
+      "describe": "an agreement that promises to resolve 50% of tickets is rejected for exactly that reason",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs $s/deliverables/support; cp -R labs/fde-lab/packs/support $s/packs/; cp labs/m6/bad/pilot-agreement.md $s/deliverables/support/; cd labs/fde-lab && FDE_LAB_ROOT=$s uv run fde doc check pilot-agreement support; rm -rf $s",
+      "assert": { "contains": "promises to resolve or auto-close a percentage of tickets" }
+    },
+    {
+      "id": "m6-reference-agreement-names-the-baseline",
+      "describe": "the reference agreement starts from the measured 18 minutes and keeps the commitment to a proof of value",
+      "run": "cat labs/m6/solution/pilot-agreement.md",
+      "assert": { "matches": "18 minutes[\\s\\S]*Stop conditions[\\s\\S]*proof_of_value" }
+    },
+    {
+      "id": "m6-kit-tests",
+      "describe": "the lab kit's own tests still pass",
+      "run": "cd labs/fde-lab && uv run pytest",
+      "assert": { "matches": "^\\d+ passed" }
+    }
+  ]
+}

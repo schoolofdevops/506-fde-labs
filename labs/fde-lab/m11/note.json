@@ -1,0 +1,8 @@
+{
+  "ticket_id": "TKT-48213",
+  "body": "Customer confirmed the export works with a date range of 90 days. Closing after their next invoice run.",
+  "approval_id": null,
+  "evidence_ids": [
+    "ev-documents-2"
+  ]
+}

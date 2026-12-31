@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "m1-preflight",
+      "describe": "the environment preflight passes",
+      "run": "cd labs/fde-lab && uv run fde preflight",
+      "assert": { "contains": "PASS preflight" }
+    },
+    {
+      "id": "m1-message",
+      "describe": "the diagnostic message is served by the fde command",
+      "run": "cd labs/fde-lab && uv run fde message m1 diagnostic",
+      "assert": { "contains": "counted twice" }
+    },
+    {
+      "id": "m1-start-scores-zero",
+      "describe": "the starting files fail all four parts of the diagnostic",
+      "run": "cd labs/fde-lab && uv run python scripts/score_m1.py ../m1/start; true",
+      "assert": { "contains": "score: 0/100" }
+    },
+    {
+      "id": "m1-solution-scores-full",
+      "describe": "the reference solution passes all four parts",
+      "run": "cd labs/fde-lab && uv run python scripts/score_m1.py ../m1/solution",
+      "assert": { "contains": "PASS m1-diagnostic" }
+    },
+    {
+      "id": "m1-solution-tests",
+      "describe": "the reference solution's own tests pass, including the split-shipment test",
+      "run": "cd labs/fde-lab && uv run pytest -q ../m1/solution",
+      "assert": { "contains": "5 passed" }
+    },
+    {
+      "id": "m1-kit-tests",
+      "describe": "the lab kit's own tests pass",
+      "run": "cd labs/fde-lab && uv run pytest",
+      "assert": { "matches": "^\\d+ passed" }
+    }
+  ]
+}

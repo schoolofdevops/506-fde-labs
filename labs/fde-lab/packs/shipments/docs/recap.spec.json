@@ -1,0 +1,12 @@
+{
+  "kind": "recap",
+  "title": "Customer recap",
+  "fields": [
+    {"label": "Request", "hint": "What the customer asked for, in their words, in one or two sentences"},
+    {"label": "Decision", "hint": "What was decided in the meeting"},
+    {"label": "Owner", "hint": "Who does what next. One name per action"},
+    {"label": "Due date", "hint": "When each action is due"},
+    {"label": "Open uncertainty", "hint": "What nobody knows yet, said plainly"},
+    {"label": "Next demonstration", "hint": "When you show something again, and what"}
+  ]
+}

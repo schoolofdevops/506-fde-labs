@@ -1,0 +1,48 @@
+{
+  "kind": "rollout-plan",
+  "title": "Rollout plan",
+  "fields": [
+    {
+      "label": "Diagnosis",
+      "hint": "Why analysts bypass the assist, in terms of the page and the data: how many sessions were low trust and how many were poor placement, and what each looks like"
+    },
+    {
+      "label": "Evidence",
+      "hint": "Counts from the report, written the way the report writes them, such as 4 of 9 sessions. Name the command they come from"
+    },
+    {
+      "label": "Change tested",
+      "hint": "The one change you tested, the setting that makes it, and what it was tested against"
+    },
+    {
+      "label": "Result",
+      "hint": "What the replay showed before and after, in numbers, and which pattern it helps and which it does not"
+    },
+    {
+      "label": "Narrower scope",
+      "hint": "Who is shown the assist from now on, by name, and who is not yet, and why"
+    },
+    {
+      "label": "What we are not claiming",
+      "hint": "What a replay of recorded sessions cannot tell you, and what would"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns this plan"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date you look again, as YYYY-MM-DD, and what you will look at"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    },
+    {
+      "pattern": "\\b(refus\\w* to (use|adopt|try)|resist\\w*|stubborn\\w*|untrained|poorly trained|not trained|ignor\\w* the (tool|assist|drafts?)|won'?t use|will not use|unwilling|failed to adopt|user error|bad habits|set in their ways)\\b",
+      "reason": "contains wording that blames the customer's team for not using the assist"
+    }
+  ]
+}

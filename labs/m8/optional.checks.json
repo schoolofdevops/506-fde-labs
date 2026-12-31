@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "id": "m8-schema-change-is-reported",
+      "describe": "in a scratch copy of the reference files, a renamed field is named in the report and every record is held back with a reason",
+      "run": "labs/m8/run_check.sh solution schema",
+      "assert": {
+        "contains": "PASS m8-schema"
+      }
+    },
+    {
+      "id": "m8-id-map-starts-wrong-and-ends-right",
+      "describe": "the starting mapping script maps one ticket of three and picks a version from the future; the reference maps all three",
+      "run": "labs/m8/run_check.sh start map; true; labs/m8/run_check.sh solution map",
+      "assert": {
+        "matches": "FAIL m8-map[\\s\\S]*PASS m8-map"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# The lab database for the support pack (module 5 onward). All data in it is synthetic.
+# Start it with `make db-up`, stop it with `make db-down`, rebuild it from the seed files with `make db-reset`.
+name: fde-lab
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    ports:
+      - "127.0.0.1:5460:5432"
+    environment:
+      POSTGRES_DB: fde
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: lab-admin
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=20"]
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lab -d fde"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

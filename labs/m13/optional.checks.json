@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m13-questionnaire-missing-then-passes",
+      "describe": "the starting files have no answers to the review questions; the reference answers all seven and says where nothing is built",
+      "run": "labs/m13/run_check.sh start questionnaire; true; labs/m13/run_check.sh solution questionnaire",
+      "assert": {
+        "matches": "FAIL m13-questionnaire[\\s\\S]*PASS m13-questionnaire"
+      },
+      "hint": "Run uv run fde doc new review-answers support, fill all seven sections, and say \"not built\" where nothing exists."
+    },
+    {
+      "id": "m13-comparison-missing-then-passes",
+      "describe": "the starting files have no comparison of the three deployment models; the reference compares them and picks the restricted network",
+      "run": "labs/m13/run_check.sh start comparison; true; labs/m13/run_check.sh solution comparison",
+      "assert": {
+        "matches": "FAIL m13-comparison[\\s\\S]*PASS m13-comparison"
+      },
+      "hint": "Run uv run fde doc new deployment-comparison support, fill the four sections; the last one is one of the three names."
+    }
+  ]
+}

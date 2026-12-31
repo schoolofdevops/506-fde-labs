@@ -1,0 +1,44 @@
+{
+  "kind": "product-proposal",
+  "title": "Product proposal",
+  "fields": [
+    {
+      "label": "Problem",
+      "hint": "The friction in one or two sentences, with each count written as N of M and the table or command it was counted in, as `uv run python -m app.reuse evidence` prints it. Add the minimal reproduction: the command or test that shows it, such as the contract run that fails for the second source"
+    },
+    {
+      "label": "Who else has it",
+      "hint": "Which other sources or customers have the same problem and how you know. Say plainly what is not known: if the only evidence is one engagement and one practice source, say that, and name what would settle it"
+    },
+    {
+      "label": "Smallest reusable change",
+      "hint": "The smallest change that would help the next source, written so a developer could start it: for example the profile file and the contract tests, without the rest"
+    },
+    {
+      "label": "What stays customer-specific",
+      "hint": "What should not go into the product, and why: the items the inventory lists as customer-specific or as a platform gap you cannot fix"
+    },
+    {
+      "label": "Cost of not doing it",
+      "hint": "What each new source costs without the change, in what the lab measured (settings to rewrite, tests that fail), and what stays unknown. A projection is not a promise"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns this proposal"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date the proposal is looked at again, as YYYY-MM-DD, and the one count you will check against what was recorded by then"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    },
+    {
+      "pattern": "\\b(will save|will pay for itself|risk[- ]free|customers (all )?want|everyone wants)\\b",
+      "reason": "promises a saving or claims demand the lab has no data for"
+    }
+  ]
+}

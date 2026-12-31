@@ -1,0 +1,13 @@
+supplier,supplier_sku,item_id,pack_unit,pack_qty,price_per_pack_inr,lead_time_days,min_order_packs
+Karan Seals,KS-25M,ITM-0101,case,12,5400,14,2
+Karan Seals,KS-40M,ITM-0102,case,12,7200,14,2
+Bluefin Castings,BF-IMP120,ITM-0103,each,1,3100,21,4
+Bluefin Castings,BF-IMP160,ITM-0104,each,1,4800,21,4
+Orbit Bearings,OB-SLV,ITM-0105,case,10,2600,10,3
+Orbit Bearings,OB-6205,ITM-0106,case,20,3900,12,2
+Orbit Bearings,OB-6308,ITM-0107,case,20,8100,12,2
+Karan Seals,KS-ORK,ITM-0108,case,24,1800,14,1
+Tessel Industrial,TI-CSG,ITM-0109,case,50,2200,9,2
+Tessel Industrial,TI-CPI,ITM-0110,case,25,3500,9,2
+Bluefin Castings,BF-WR,ITM-0111,each,1,900,21,10
+Tessel Industrial,TI-M12,ITM-0112,case,100,1500,7,1

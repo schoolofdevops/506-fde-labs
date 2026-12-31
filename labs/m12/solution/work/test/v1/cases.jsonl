@@ -1,0 +1,2 @@
+{"case_id": "c-001", "category": "login_access", "stratum": "common", "ticket_id": "TKT-48377", "expected_evidence": ["ev-documents-1"], "permitted_actions": ["offer_draft", "route_to_person"], "expected_decision": "draft"}
+{"case_id": "c-002", "category": "login_access", "stratum": "rare", "ticket_id": "TKT-44017", "expected_evidence": ["ev-documents-3"], "permitted_actions": ["offer_draft", "route_to_person"], "expected_decision": "draft"}

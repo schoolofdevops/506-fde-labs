@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m22-message-opens-the-lab",
+      "describe": "the product manager's message opens the lab: one way to say what differs between sources as data, one set of tests both sources must pass, an honest sort, and counts with their source",
+      "run": "cd labs/fde-lab && uv run fde message support field-feedback",
+      "assert": {
+        "matches": "Dmitri[\\s\\S]*First, a way to say what differs[\\s\\S]*Second, one set of tests[\\s\\S]*Third, an honest sort[\\s\\S]*Fourth, counts[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/field-feedback.md is missing."
+    },
+    {
+      "id": "m22-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting function, the profiles, the reference documents and the kit files pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m22.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m22-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files with the two profiles written, from a cold start, the data loads and the profiles pass, and the tests, the contract and the reading of the second source do not pass yet",
+      "run": "labs/m22/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m22-reuse: not yet right: tests, contract, run"
+      },
+      "hint": "The starting files should fail exactly these three parts and pass the load, the profiles, the inventory and the evidence. If another part fails, a supplied file is broken; if one of these passes, the file the learner writes already holds its answer: compare labs/m22/start with labs/m22/solution."
+    },
+    {
+      "id": "m22-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the profiles and the inventory, the handover rules and files, the business case, the funnel, the block order and report of module 18, the spans of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m22/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_reuse_profile.py app/tests/test_handover_rules.py app/tests/test_handover_runbook.py app/tests/test_handover_ownership.py app/tests/test_economics_rules.py app/tests/test_economics_model.py app/tests/test_economics_measured.py app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_timeline.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/reuse/ in the starting files is broken."
+    },
+    {
+      "id": "m22-start-mapping-and-contract-fail",
+      "describe": "the starting mapping tests fail 6 of 12 (the function reads the Corvane names, so every carrier case fails) and the starting contract fails 4 of 12 (the carrier's last four cases) while the Corvane cases pass",
+      "run": "s=$(mktemp -d) && cp -R labs/m22/start/app $s/app && cp -R labs/m22/solution/deliverables $s/deliverables && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_reuse_mapping.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_connector_contract.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^6 failed, 6 passed[^\\n]*\\n4 failed, 8 passed"
+      },
+      "hint": "6 mapping tests and 4 contract cases should fail until map_record reads the profile. A different count means a test, a profile or the starting function changed."
+    },
+    {
+      "id": "m22-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the data, the profiles, the contract, the reading of both sources, the inventory and the evidence all pass",
+      "run": "labs/m22/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m22-reuse"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a count that differs from the seeded source or a profile with a blank setting."
+    },
+    {
+      "id": "m22-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m22/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m22-reuse"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (a fault left on in a practice service, rows in the quarantine table). Run: make m22-migrate and restart make m22-mocks."
+    },
+    {
+      "id": "m22-solution-pure-tests-pass",
+      "describe": "the pure reference tests (map a record through a profile, the profiles and the inventory, can a role run a step, the runbook and the permission table, the ownership table and the pack, the business case, the funnel, the block order and report of module 18, the stale-copy rules of module 17, the spans and report of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m22/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_reuse_mapping.py app/tests/test_reuse_profile.py app/tests/test_handover_rules.py app/tests/test_handover_runbook.py app/tests/test_handover_ownership.py app/tests/test_economics_rules.py app/tests/test_economics_model.py app/tests/test_economics_measured.py app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_rules.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_rules.py app/tests/test_incident_timeline.py app/tests/test_incident_health.py app/tests/test_observe_rules.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m22-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m22/start m22/solution m21/start m21/solution m20/start m20/solution m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m(1[5-9]|2[0-2])/(start|solution)"
+      },
+      "hint": "Run: make restore-m22 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m22-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8611 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

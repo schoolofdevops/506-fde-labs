@@ -1,0 +1,18 @@
+{
+  "kind": "discovery-readback",
+  "title": "Discovery readback",
+  "fields": [
+    {
+      "label": "The decision that hurts",
+      "hint": "The one decision the buyer named, in his words, in a sentence or two"
+    },
+    {
+      "label": "What I found out",
+      "hint": "Three or four facts from your questions, each one from an answer in the interview log. Use only figures an answer gave"
+    },
+    {
+      "label": "What I do not know yet",
+      "hint": "What you would ask next, written as questions"
+    }
+  ]
+}

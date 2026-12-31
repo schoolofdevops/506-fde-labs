@@ -1,0 +1,56 @@
+{
+  "kind": "recommendation",
+  "title": "Business case recommendation",
+  "fields": [
+    {
+      "label": "Recommendation",
+      "choices": ["renew", "redesign", "expand", "stop"]
+    },
+    {
+      "label": "Cost per successful task",
+      "hint": "The cost per successful task for the expected case, in INR, as the command prints it, and what it counts: the recurring cost and the analyst time on rejected attempts and reopens. Give the low and the high case as a range"
+    },
+    {
+      "label": "Capacity and cash",
+      "hint": "Net hours released and what they are worth, written as capacity. Then separately the projected cash effect at the cash share in your file, and its result after the recurring cost. Say which of the two the steering group is being asked to approve"
+    },
+    {
+      "label": "Break-even",
+      "hint": "The attempts a month, the adoption and the acceptance rate the expected case needs to cover its recurring cost, as the command prints them, against what the expected case assumes"
+    },
+    {
+      "label": "Assumptions",
+      "hint": "Each assumption the figures rest on, with its low, expected and high value, and whether it is recorded, practice data or an assumption. Say that every figure is synthetic and a projection, not a measured saving"
+    },
+    {
+      "label": "What is not counted",
+      "hint": "What the figures leave out, such as the cost of building and training, what the released hours are used for, effects on customers, price changes and reopen rework beyond the rate in the file"
+    },
+    {
+      "label": "Decision asked for",
+      "hint": "The decision you ask the steering group to take, by whom and by when, and the condition that would change your recommendation"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns this recommendation"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date you look at the numbers again, as YYYY-MM-DD, and which figure you will check against what was recorded"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(will save|will pay for itself|will return|will deliver (a )?saving|certain to (save|pay)|risk[- ]free)\\b",
+      "reason": "promises a saving or a return, which a projection from assumptions cannot do"
+    },
+    {
+      "pattern": "(?<!not )(?<!cannot )(?<!n't )(?<!never )(?<!unable to )\\bguarantees? (you |the customer |corvane )?(a |the )?(saving|return|roi|payback)",
+      "reason": "offers to guarantee a saving or a return"
+    },
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

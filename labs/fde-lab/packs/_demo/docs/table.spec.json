@@ -1,0 +1,10 @@
+{
+  "kind": "table",
+  "title": "Ownership table",
+  "fields": [
+    {"label": "Code", "style": "line", "section": "Posting A"},
+    {"label": "Go-live", "style": "line", "section": "Posting A"},
+    {"label": "Code", "style": "line", "section": "Posting B"},
+    {"label": "Go-live", "style": "line", "section": "Posting B"}
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "id": "m12-message-opens-the-lab",
+      "describe": "the customer's message opens the lab and asks for mixed cases, a same-cases comparison, counts and a test per failure",
+      "run": "cd labs/fde-lab && uv run fde message support eval-request",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*counts, not adjectives[\\s\\S]*test that fails[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/eval-request.md is missing."
+    },
+    {
+      "id": "m12-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the cases and the starting gaps pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m12.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m12-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with the database, the sandbox and the model endpoint started from cold, the development set lacks the consequential cases, the grading rule and the report numbers are not written and there is no regression set",
+      "run": "labs/m12/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m12-evals: not yet right: tests, devset, compare, report, regression"
+      },
+      "hint": "The starting files should fail every part of the core check. If one part passes, a file the learner writes already holds its answer: compare labs/m12/start with labs/m12/solution."
+    },
+    {
+      "id": "m12-start-tests-without-gaps-pass",
+      "describe": "the starting tests that do not need a function the learner writes (the cases and the two systems) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m12/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_eval_cases.py app/tests/test_eval_systems.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means the starting evals package is broken."
+    },
+    {
+      "id": "m12-start-tests-with-gaps-fail",
+      "describe": "the starting tests of the grading rule and the report numbers all fail, 9 and 9",
+      "run": "s=$(mktemp -d) && cp -R labs/m12/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_eval_grade.py app/tests/test_eval_report.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^18 failed"
+      },
+      "hint": "Every one of the 18 tests should fail until grade(), percentile() and cost_per_accepted_task() are written. A different count means a test or a starting function changed."
+    },
+    {
+      "id": "m12-solution-passes",
+      "describe": "in a scratch copy of the reference files the dev set, the comparison, the report and the regression set all pass",
+      "run": "labs/m12/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m12-evals"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as the ticket whose verdict differs from the label."
+    },
+    {
+      "id": "m12-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m12/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m12-evals"
+      },
+      "hint": "A check that passes once and fails once is not a check. Look for something the first run leaves behind (a regression file, a table row)."
+    },
+    {
+      "id": "m12-reference-tests-need-nothing-running",
+      "describe": "the five test files of the reference pass with every service stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m12/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_eval_cases.py app/tests/test_eval_grade.py app/tests/test_eval_report.py app/tests/test_eval_systems.py app/tests/test_eval_regression.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests use a scripted model and a patched evidence lookup: if one needs the database, it reads something it should be given."
+    },
+    {
+      "id": "m12-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": {
+        "contains": "SAME-AS-START"
+      },
+      "hint": "Run make restore-m12 from labs/fde-lab, then run this check again."
+    },
+    {
+      "id": "m12-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610, 8613 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 8613 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": {
+        "absent": "BUSY"
+      },
+      "hint": "Stop the process that holds the port (Ctrl+C in its terminal) and docker compose down in labs/fde-lab."
+    }
+  ]
+}

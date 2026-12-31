@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m12-review-starts-missing-and-ends-resolved",
+      "describe": "the starting files have no second version of the development set; the reference takes the reviewer's decision on the plan ticket and not the wrong evidence label",
+      "run": "labs/m12/run_check.sh start review; true; labs/m12/run_check.sh solution review",
+      "assert": {
+        "matches": "FAIL m12-review[\\s\\S]*PASS m12-review"
+      },
+      "hint": "The review part reads evals/dev/v2/cases.jsonl: check that c-007 now expects a person, only route_to_person is permitted, and c-003 keeps ev-documents-1 alone."
+    },
+    {
+      "id": "m12-holdout-missing-then-passes",
+      "describe": "the starting files have no held-out set; the reference holds one that the candidate passes in full",
+      "run": "labs/m12/run_check.sh start holdout; true; labs/m12/run_check.sh solution holdout",
+      "assert": {
+        "matches": "FAIL m12-holdout[\\s\\S]*PASS m12-holdout"
+      },
+      "hint": "Run make m12-holdout from labs/fde-lab first, then uv run python -m app.evals compare test."
+    }
+  ]
+}

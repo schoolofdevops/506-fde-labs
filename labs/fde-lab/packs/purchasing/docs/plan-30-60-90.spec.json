@@ -1,0 +1,12 @@
+{
+  "kind": "plan-30-60-90",
+  "title": "30/60/90-day plan",
+  "fields": [
+    {"label": "Outcome", "style": "line", "section": "Days 1 to 30"},
+    {"label": "Owner", "style": "line", "section": "Days 1 to 30"},
+    {"label": "Outcome", "style": "line", "section": "Days 31 to 60"},
+    {"label": "Owner", "style": "line", "section": "Days 31 to 60"},
+    {"label": "Outcome", "style": "line", "section": "Days 61 to 90"},
+    {"label": "Owner", "style": "line", "section": "Days 61 to 90"}
+  ]
+}

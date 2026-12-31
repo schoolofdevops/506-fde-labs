@@ -1,0 +1,18 @@
+{
+  "kind": "self-assessment",
+  "title": "Self-assessment",
+  "fields": [
+    {
+      "label": "Scores",
+      "hint": "One row for each of the eight competencies: the points you give yourself (never above the maximum) and the evidence in your files that earns them. A row with points needs evidence"
+    },
+    {
+      "label": "Corrections check",
+      "hint": "Answer yes or no to each of the four questions. A yes means the work needs correction and reassessment before it can pass"
+    },
+    {
+      "label": "What I would change with another week",
+      "hint": "What you would do next and why, in your own words"
+    }
+  ]
+}

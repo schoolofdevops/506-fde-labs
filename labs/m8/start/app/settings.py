@@ -1,0 +1,52 @@
+"""Configuration. Everything comes from environment variables; app/.env fills in what the environment leaves out.
+
+See .env.example for every name. Values in that file are lab placeholders, not real credentials.
+"""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent
+LAB_DIR = APP_DIR.parent
+ENV_FILE = APP_DIR / ".env"
+
+
+def read_env_file(path: Path | None) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if path is not None and path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                name, _, value = line.partition("=")
+                values[name.strip()] = value.strip()
+    return values
+
+
+@dataclass(frozen=True)
+class Settings:
+    ticketing_base_url: str
+    ticketing_api_token: str
+    log_file: Path
+    request_timeout: float = 5.0
+    # The connector (module 8). Every limit lives here, so a change is one edit and one review.
+    db_dsn: str = "postgresql://lab:lab@127.0.0.1:5460/fde"  # synthetic local lab value, not a real credential
+    page_size: int = 25            # tickets asked for per page; the ticketing API allows at most 50
+    max_pages: int = 100           # stop a run that keeps getting a next page (a loop on the other side)
+    max_retries: int = 3           # retries after the first try, so at most 4 calls for one page
+    retry_backoff_seconds: float = 0.5   # wait before a retry when the answer has no Retry-After
+    retry_wait_cap_seconds: float = 10.0  # never wait longer than this, whatever Retry-After says
+
+    @classmethod
+    def from_env(cls, env_file: Path | None = ENV_FILE, environ=None) -> "Settings":
+        values = {**read_env_file(env_file), **(os.environ if environ is None else environ)}
+        log_file = Path(values.get("APP_LOG_FILE", "var/app.log"))
+        return cls(
+            ticketing_base_url=values["TICKETING_BASE_URL"],
+            ticketing_api_token=values["TICKETING_API_TOKEN"],
+            log_file=log_file if log_file.is_absolute() else LAB_DIR / log_file,
+            request_timeout=float(values.get("REQUEST_TIMEOUT_SECONDS", "5")),
+            db_dsn=values.get("APP_DB_DSN", cls.db_dsn),
+            page_size=int(values.get("SYNC_PAGE_SIZE", cls.page_size)),
+        )

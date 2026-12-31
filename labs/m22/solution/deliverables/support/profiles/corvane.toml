@@ -1,0 +1,34 @@
+# The profile of the first source: Corvane's ticketing system. Read out of the connector, not typed.
+name = "corvane"
+
+[request]
+list_path = "/tickets"
+items_key = "items"
+next_key = "next_cursor"
+cursor_param = "cursor"
+limit_param = "limit"
+since_param = "modified_since"
+auth = "bearer"
+page_size = 25
+base_url_env = "TICKETING_BASE_URL"
+base_url_default = "http://127.0.0.1:8610"
+token_env = "TICKETING_API_TOKEN"
+
+[retry]
+max_retries = 3
+backoff_seconds = 0.5
+wait_cap_seconds = 10.0
+
+[record]
+id_field = "id"
+id_pattern = "^TKT-\\d{5}$"
+title_field = "subject"
+status_field = "status"
+time_field = "modified_at"
+created_field = "created_at"
+time_format = "utc_z"
+kind_field = "category"
+account_field = "customer"
+required = ["id", "customer", "category", "subject", "status", "created_at", "modified_at"]
+compare = ["customer", "category", "subject", "status"]
+statuses = ["closed", "new", "open", "pending_customer", "resolved"]

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m15-solution-migration",
+      "describe": "in the reference files the release tables go up, down and up again on a scratch schema",
+      "run": "labs/m15/run_check.sh solution migration",
+      "assert": {
+        "contains": "PASS m15-migration"
+      },
+      "hint": "Read the FAIL line: it says which step of the round trip left a table behind or missing."
+    },
+    {
+      "id": "m15-solution-golive",
+      "describe": "in the reference files a clean copy of app/ and evals/ has the fingerprint of the original and passes the tests and the evaluation",
+      "run": "labs/m15/run_check.sh solution golive",
+      "assert": {
+        "contains": "PASS m15-golive"
+      },
+      "hint": "Read the lines above the last one: a different fingerprint means a file that is not part of the fingerprint was copied or one that is was left out."
+    }
+  ]
+}

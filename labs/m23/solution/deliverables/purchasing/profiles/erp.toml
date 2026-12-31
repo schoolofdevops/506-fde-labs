@@ -1,0 +1,36 @@
+# The profile of the third source: Marlow Pumps' ERP (practice service on port 8612), the list of purchase orders.
+# Fill in every blank ("" or []) from what the source sends: look at one answer with curl first.
+# A few settings may stay blank when the source has no such thing: since_param, token_env, created_field, account_field.
+name = "erp"
+
+[request]
+list_path = "/purchase-orders"                    # the path that lists the records
+items_key = "items"                               # the key that holds the list in the answer
+next_key = "next_cursor"                          # the key that holds the next cursor (null on the last page)
+cursor_param = "cursor"                           # the query parameter that carries the cursor
+limit_param = "limit"                             # the query parameter that sets the page size
+since_param = ""                                  # the query parameter that asks only for what changed; blank when there is none
+auth = "bearer"                                   # bearer, or none
+page_size = 25
+base_url_env = "ERP_BASE_URL"
+base_url_default = "http://127.0.0.1:8612"
+token_env = "ERP_API_TOKEN"                       # the environment variable that holds a token; blank when none is needed
+
+[retry]
+max_retries = 3
+backoff_seconds = 0.5
+wait_cap_seconds = 10.0
+
+[record]
+id_field = "po_id"                                # the field that identifies a record
+id_pattern = '^PO-\d{5}$'                         # a regular expression every id must match
+title_field = "item_id"                           # the field read as the title
+status_field = "status"                           # the field that holds the status
+time_field = "updated_at"                         # the field that says when the record last changed
+created_field = ""                                # the field that says when it was created; blank when the source has one time only
+time_format = "iso_offset"                        # utc_z (ends in Z) or iso_offset (carries its own offset, +08:00 or Z)
+kind_field = "supplier"                           # the field read as the kind
+account_field = ""                                # the field that names the customer; blank when the source has none
+required = ["po_id", "item_id", "supplier", "status", "qty", "unit", "promised_date", "updated_at"]   # the fields a record must have
+compare = ["item_id", "supplier", "status", "qty", "unit", "promised_date", "expedited"]               # the fields that tell an exact repeat from two different copies
+statuses = ["open", "partially_received", "received", "cancelled"]                                     # every word the status field may hold

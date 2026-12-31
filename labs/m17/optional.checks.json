@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m17-solution-documents",
+      "describe": "in the reference files the initial update, the recovery update and the post-incident review pass their checks, the review names a regression test that exists, and a document with blame wording fails",
+      "run": "labs/m17/run_check.sh solution docs",
+      "assert": {
+        "contains": "PASS m17-documents"
+      },
+      "hint": "Read the FAIL line: it names the document and the section that is empty, or the test the review names that does not exist."
+    },
+    {
+      "id": "m17-solution-health",
+      "describe": "in the reference files, with the data check on, /health says degraded during the incident and ok after recovery",
+      "run": "labs/m17/run_check.sh solution health",
+      "assert": {
+        "contains": "PASS m17-health"
+      },
+      "hint": "Start the page with HEALTH_CHECKS_DATA=on, then read http://127.0.0.1:8600/health: it should list oldest_copy_minutes."
+    }
+  ]
+}

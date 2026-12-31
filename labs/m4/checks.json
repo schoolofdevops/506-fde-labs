@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "id": "m4-brief",
+      "describe": "the customer brief is served",
+      "run": "cd labs/fde-lab && uv run fde message support brief",
+      "assert": { "contains": "8,000 support tickets a month" }
+    },
+    {
+      "id": "m4-transcript-has-the-key-facts",
+      "describe": "the fallback transcript holds the six facts that change the assignment",
+      "run": "cd labs/fde-lab && uv run fde transcript support first-meeting",
+      "assert": { "matches": "backlog review[\\s\\S]*no baseline[\\s\\S]*fifteen to twenty[\\s\\S]*sandbox copy[\\s\\S]*restricted[\\s\\S]*different ticket system" }
+    },
+    {
+      "id": "m4-interview-flow",
+      "describe": "a vague question gets a non-answer, a follow-up fact needs its first question, a concrete question unlocks it",
+      "run": "labs/m4/interview_check.sh",
+      "assert": { "contains": "PASS interview-flow" }
+    },
+    {
+      "id": "m4-ticket-trail",
+      "describe": "the three past tickets are served and copying evidence takes longer than writing the reply in each",
+      "run": "cd labs/fde-lab && uv run python scripts/ticket_trail.py --all",
+      "assert": { "matches": "TKT-48213 +275 +22 +5[\\s\\S]*TKT-48377 +340 +37 +10[\\s\\S]*TKT-48590 +330 +27 +5" }
+    },
+    {
+      "id": "m4-notes-flow",
+      "describe": "empty documents are rejected, the reference interview and notes pass, and the document kinds exist",
+      "run": "labs/m4/notes_check.sh",
+      "assert": { "contains": "PASS notes-flow" }
+    },
+    {
+      "id": "m4-bad-notes-rejected",
+      "describe": "notes that name only one of the three tickets are rejected for exactly that reason",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs $s/deliverables/support; cp -R labs/fde-lab/packs/support $s/packs/; cp labs/m4/bad/discovery-notes.md labs/m4/solution/stakeholder-map.md $s/deliverables/support/; printf '# Interview log: support\\n\\n## 2026-12-24T09:00:00Z anjali\\n\\n<!-- facts: real_deadline, no_baseline, copy_time, sandbox_only, restricted, other_customer -->\\n' > $s/deliverables/support/interview-log.md; cd labs/fde-lab && FDE_LAB_ROOT=$s uv run python scripts/check_m4.py; rm -rf $s",
+      "assert": { "contains": "three real examples must name all three tickets" }
+    },
+    {
+      "id": "m4-reference-notes-sort-facts-from-assumptions",
+      "describe": "the reference notes name each ticket and keep an assumption with a way to check it",
+      "run": "cat labs/m4/solution/discovery-notes.md",
+      "assert": { "matches": "## Observed facts[\\s\\S]*## Assumptions[\\s\\S]*Check:[\\s\\S]*TKT-48213[\\s\\S]*TKT-48377[\\s\\S]*TKT-48590" }
+    },
+    {
+      "id": "m4-kit-tests",
+      "describe": "the lab kit's own tests still pass",
+      "run": "cd labs/fde-lab && uv run pytest",
+      "assert": { "matches": "\\d+ passed" }
+    }
+  ]
+}

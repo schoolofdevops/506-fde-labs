@@ -1,0 +1,47 @@
+{
+  "timer": {
+    "target_minutes": 15,
+    "note": "A practice target for the timed exercise. It is printed next to your time and no check reads your time."
+  },
+  "exercise": {
+    "probes": [["Y", true], ["N", false], [true, true], [false, false]]
+  },
+  "explain": {
+    "failing_tests": ["test_four_orders_are_expedited", "test_the_rush_list_names_the_four_flagged_orders"],
+    "sections": [["What failed", 6], ["Why it failed", 12], ["The fix", 8], ["How I know", 8]],
+    "max_words": 250,
+    "field": ["expedited"],
+    "now_looks_like": ["string", "text", "y/n", "y or n", "y and n", "yes/no", "yes or no", "\"y\"", "\"n\"", "'y'", "'n'"],
+    "mechanism": ["bool(", "truthy", "truthiness", "non-empty", "nonempty", "not empty", "any string", "any text", "always true", "evaluates to true", "treated as true", "counts as true", "became true", "becomes true"],
+    "fix_actions": ["compare", "==", "equal", "parse", "convert", "translate", "map", "check for", "test for", "look for"],
+    "fix_value": "y",
+    "proof_test": ["test"],
+    "proof_old": ["old", "earlier", "previous", "before", "boolean", "true and false", "true or false", "still"]
+  },
+  "plan": {
+    "periods": [
+      {"name": "Days 1 to 30", "number": 30, "theme": ["shadow", "fix", "learn", "ship", "bug", "merge"], "theme_says": "shadowing and a first fix"},
+      {"name": "Days 31 to 60", "number": 60, "theme": ["pilot", "own", "scope", "lead", "run", "deliver"], "theme_says": "owning a scoped pilot"},
+      {"name": "Days 61 to 90", "number": 90, "theme": ["transfer", "hand", "reusable", "propose", "proposal", "runbook", "train"], "theme_says": "transferring ownership and proposing something reusable"}
+    ],
+    "min_outcome_words": 6,
+    "max_outcome_words": 45,
+    "number_words": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "twelve", "twice", "half"],
+    "vague_owners": ["tbd", "tba", "someone", "somebody", "the team", "team", "everyone", "anyone", "we", "n/a", "na", "none", "unknown", "nobody"]
+  },
+  "roleplay": {
+    "person": "imran",
+    "min_questions": 5,
+    "min_facts": 4,
+    "required_facts": ["decision"],
+    "sections": [["The decision that hurts", 8], ["What I found out", 15], ["What I do not know yet", 8]]
+  },
+  "design": {
+    "sections": ["When the ERP changes an answer", "Where reuse stops", "When the ERP is down", "A second plant"],
+    "min_words": 30,
+    "max_words": 150,
+    "reason_words": ["because", "so that", "since", "which is why", "the reason"],
+    "risk_words": ["if ", "unless", "risk", "fail", "break", "wrong", "stale", "down", "lose", "miss"],
+    "min_grounded": 2
+  }
+}

@@ -1,0 +1,8 @@
+# A narrow grant: one exact command, for one person, approved by someone else at Corvane. The drill reads
+# deliverables/support/grants.toml when it exists. Used only in the optional section: the reference runbook changes step 6 instead.
+
+[[grant]]
+user = "kenji"
+command = "app.release traffic --as tomas"
+approved_by = "farah"
+reason = "Kenji checks what analysts are shown after a recovery; the command only reads, and only as tomas"

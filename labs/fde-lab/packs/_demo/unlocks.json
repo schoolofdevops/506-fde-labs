@@ -1,0 +1,3 @@
+{
+  "worked-note": {"requires": {"kind": "note"}, "reveal": "solutions/worked-note.md"}
+}

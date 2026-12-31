@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "id": "m9-message-opens-the-lab",
+      "describe": "the customer's message opens the lab and names the one page, the note, the gap behaviour and the export rule",
+      "run": "cd labs/fde-lab && uv run fde message support ticket-page",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*one page[\\s\\S]*note[\\s\\S]*free plan"
+      }
+    },
+    {
+      "id": "m9-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the seed data and the assistant's patch pass",
+      "run": "cd labs/fde-lab && uv run pytest tests/test_m9.py",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    },
+    {
+      "id": "m9-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with the database and the sandbox started from cold and the page started by the check, there is no evidence panel, no gap message, no note route, the export rule reads zero as unlimited and no usage events are written",
+      "run": "labs/m9/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m9-slice: not yet right: tests, panel, fallback, note, rule, usage"
+      }
+    },
+    {
+      "id": "m9-solution-passes",
+      "describe": "in a scratch copy of the reference files the page shows three sources with links, names a missing plan and a stopped database, saves and shows an edited note with its author, gets the export rule right and records usage events",
+      "run": "labs/m9/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m9-slice"
+      }
+    },
+    {
+      "id": "m9-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m9/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m9-slice"
+      }
+    },
+    {
+      "id": "m9-evidence-tests-skip-cleanly-without-the-database",
+      "describe": "the reference evidence tests pass or skip, never error, when the database is stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m9/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_evidence.py app/tests/test_entitlement_rule.py -q -p no:cacheprovider 2>&1 | tail -1); rm -rf $s",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    },
+    {
+      "id": "m9-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": {
+        "contains": "SAME-AS-START"
+      }
+    },
+    {
+      "id": "m9-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": {
+        "absent": "BUSY"
+      }
+    }
+  ]
+}

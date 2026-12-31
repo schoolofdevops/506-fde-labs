@@ -1,0 +1,45 @@
+{
+  "task": "classify_ticket",
+  "ticket_id": "TKT-44047",
+  "note": "A usable answer.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44047",
+      "subject": "Webhook calls return 401"
+    },
+    "categories": [
+      "data_export",
+      "login_access",
+      "billing",
+      "integrations",
+      "how_to",
+      "bug_report"
+    ],
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-44047",
+        "version": null,
+        "title": "Webhook calls return 401",
+        "authority": null,
+        "effective_date": "2026-10-08",
+        "detail": null
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-410",
+        "version": 1,
+        "title": "Webhook authentication errors",
+        "authority": "runbook",
+        "effective_date": "2026-06-01",
+        "detail": "A 401 means the token was rotated. Create a new one."
+      }
+    ]
+  },
+  "output": "{\"category\": \"integrations\", \"confidence\": 0.93, \"decision\": \"draft\", \"evidence\": [\"ev-documents-1\"]}",
+  "prompt_tokens": 236,
+  "completion_tokens": 25,
+  "latency_ms": 405
+}

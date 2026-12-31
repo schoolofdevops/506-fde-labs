@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "id": "m9-assistant-change-starts-missing-and-ends-right",
+      "describe": "the starting files have no expiring_soon; the reference has the one-character fix, the assistant's two tests and the learner's missed tests, and the page warns on the day a plan ends",
+      "run": "labs/m9/run_check.sh start assistant; true; labs/m9/run_check.sh solution assistant",
+      "assert": {
+        "matches": "FAIL m9-assistant[\\s\\S]*PASS m9-assistant"
+      }
+    },
+    {
+      "id": "m9-demo-fix-starts-missing-and-ends-right",
+      "describe": "the starting page leaves the article list empty without a word; the reference says so and links to a manual search, and the demo notes are filled in",
+      "run": "labs/m9/run_check.sh start demo; true; labs/m9/run_check.sh solution demo",
+      "assert": {
+        "matches": "FAIL m9-demo[\\s\\S]*PASS m9-demo"
+      }
+    },
+    {
+      "id": "m9-embed-decision-starts-blank-and-ends-filled",
+      "describe": "the starting decision file is blank; the reference names one of the three options with a reason",
+      "run": "labs/m9/run_check.sh start embed; true; labs/m9/run_check.sh solution embed",
+      "assert": {
+        "matches": "FAIL m9-embed[\\s\\S]*PASS m9-embed"
+      }
+    },
+    {
+      "id": "m9-the-assistants-diff-misses-a-real-case",
+      "describe": "the recorded patch applies to the finished core and its function is wrong on the day a plan ends",
+      "run": "cd labs/fde-lab && uv run pytest tests/test_m9.py -k assistants_patch",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    }
+  ]
+}

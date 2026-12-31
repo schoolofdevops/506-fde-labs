@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Keys and local settings never go in a public repository
+.env
+.env.*
+var/
+
+# Data files are usually large and can be rebuilt, so keep them out
+data/

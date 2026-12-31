@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m20-solution-guarantee-reply",
+      "describe": "in the reference files the reply to the procurement request passes its check: it quotes the range from the command, names an owner and a date, promises no saving, and copies with a promise or blame wording fail",
+      "run": "labs/m20/run_check.sh solution reply",
+      "assert": {
+        "contains": "PASS m20-reply"
+      },
+      "hint": "Read the FAIL line: it names the section that is empty, the figure that the command does not print, or the missing date."
+    },
+    {
+      "id": "m20-solution-reopens",
+      "describe": "a reopen rate of 10 percent in the expected case is worked out the same way by the command and by the check (135 reopened drafts, 1215 successful tasks, a loss)",
+      "run": "labs/m20/run_check.sh solution reopens",
+      "assert": {
+        "contains": "PASS m20-reopens"
+      },
+      "hint": "Read the FAIL line: it names the line of the month whose figure differs between the command and the check."
+    }
+  ]
+}

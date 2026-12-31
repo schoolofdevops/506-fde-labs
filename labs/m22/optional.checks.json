@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m22-solution-proposal",
+      "describe": "in the reference files the product proposal passes its check (every section filled, a count written as N of M, what is not known, a date, no blame wording and no promise) and the checkpoint lists the memo as present",
+      "run": "labs/m22/run_check.sh solution proposal",
+      "assert": {
+        "contains": "PASS m22-proposal"
+      },
+      "hint": "Read the FAIL line: it names the section that is empty, the missing count or date, or the wording that is not allowed."
+    },
+    {
+      "id": "m22-solution-wording",
+      "describe": "copies of the reference product proposal that blame the product team, blame the customer or promise a saving are each refused with the check's own message, and the unchanged reference passes; only a temp folder is written",
+      "run": "labs/m22/run_check.sh solution wording",
+      "assert": {
+        "contains": "PASS m22-wording"
+      },
+      "hint": "Read the FAIL line: it names the copy that was not refused or the message that did not match, or the reference proposal that no longer passes."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+--- a/app/evidence/items.py
++++ b/app/evidence/items.py
+@@ -8,9 +8,12 @@
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass, field
++from datetime import date
+ 
+ from . import lookup, rules, store
+ 
++AS_OF = date(2026, 11, 1)  # the lab's fixed "today", so every run gives the same answer
++
+ LINKS = {
+     "ticketing": "https://ticketing.example.test/tickets/{ref}",
+     "entitlements": "https://accounts.example.test/customers/{ref}/plan",
+@@ -57,6 +60,8 @@
+     else:
+         detail = (f"Plan {ent['plan']}, {ent['seats']} seats, {ent['support_tier']} support. "
+                   + _exports_sentence(rules.export_allowance(ent, opened)))
++        if rules.expiring_soon(ent, AS_OF):
++            detail += f" The plan ends on {ent['valid_to'].isoformat()}."
+         got.items.append(_item(1, "entitlements", ent["customer_id"], f"{ent['plan'].capitalize()} plan", ent["valid_from"], now, detail))
+     for n, d in enumerate(lookup.match_documents(store.documents(conn), t["category"], t["subject"], opened), 1):
+         got.items.append(_item(n, "documents", d["doc_id"], d["title"], d["effective_date"], now, d["summary"],
+--- a/app/evidence/rules.py
++++ b/app/evidence/rules.py
+@@ -22,3 +22,9 @@
+     if limit == 0:
+         return Allowance(False, 0, "plan_has_no_export")
+     return Allowance(True, limit, "limited")
++
++
++def expiring_soon(ent: dict, today: date, within_days: int = 30) -> bool:
++    """True when the plan ends within the next `within_days` days."""
++    days_left = (ent["valid_to"] - today).days
++    return 0 < days_left <= within_days
+--- a/app/tests/test_expiry.py
++++ b/app/tests/test_expiry.py
+@@ -0,0 +1,12 @@
++"""Tests for expiring_soon, written with the change."""
++from datetime import date
++
++from app.evidence.rules import expiring_soon
++
++
++def test_a_plan_ending_in_ten_days_is_expiring_soon():
++    assert expiring_soon({"valid_to": date(2026, 11, 11)}, date(2026, 11, 1)) is True
++
++
++def test_a_plan_ending_in_a_year_is_not_expiring_soon():
++    assert expiring_soon({"valid_to": date(2027, 11, 1)}, date(2026, 11, 1)) is False

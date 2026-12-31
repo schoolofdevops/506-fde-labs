@@ -1,0 +1,45 @@
+{
+  "task": "classify_ticket",
+  "ticket_id": "TKT-44026",
+  "note": "Before the evidence rule: no article was found, and the draft gives steps that no source supports. It cites the ticket itself.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44026",
+      "subject": "How do I add a custom field"
+    },
+    "categories": [
+      "data_export",
+      "login_access",
+      "billing",
+      "integrations",
+      "how_to",
+      "bug_report"
+    ],
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-44026",
+        "version": null,
+        "title": "How do I add a custom field",
+        "authority": null,
+        "effective_date": "2026-10-12",
+        "detail": null
+      },
+      {
+        "id": "ev-entitlements-1",
+        "source": "entitlements",
+        "ref": "CUS-1146",
+        "version": null,
+        "title": "Standard plan",
+        "authority": null,
+        "effective_date": "2026-01-01",
+        "detail": "Plan standard, 25 seats, standard support. Exports: up to 10 a day."
+      }
+    ]
+  },
+  "output": "{\"category\": \"how_to\", \"confidence\": 0.88, \"decision\": \"draft\", \"evidence\": [\"ev-ticketing-1\"]}",
+  "prompt_tokens": 238,
+  "completion_tokens": 23,
+  "latency_ms": 387
+}

@@ -1,0 +1,28 @@
+{
+  "note": "A recorded observation, synthetic. Each analyst worked the same seven tickets in this order while an observer wrote down what they did, in seconds from the moment the ticket was opened. 'assist' is what the observer saw on screen: a draft, or no draft. 'reached' on the last event is the lowest block of the page the analyst scrolled to (ticket, evidence, note or assist). An event is [seconds, name] or [seconds, name, {extra}].",
+  "queue": ["TKT-48213", "TKT-44047", "TKT-44021", "TKT-44010", "TKT-44026", "TKT-48590", "TKT-44005"],
+  "analysts": {"tomas": "knows most customers by name", "meera": "joined this year", "joel": "two years on the team"},
+  "sessions": [
+    {"analyst": "tomas", "ticket": "TKT-48213", "assist": "draft", "events": [[0, "opened"], [12, "assist_in_view"], [20, "assist_opened"], [41, "evidence_clicked"], [52, "typed"], [70, "draft_used", {"edit_pct": 10}], [88, "sent", {"reached": "assist"}]]},
+    {"analyst": "tomas", "ticket": "TKT-44047", "assist": "draft", "events": [[0, "opened"], [9, "evidence_clicked"], [15, "assist_in_view"], [22, "assist_opened"], [48, "typed"], [95, "draft_used", {"edit_pct": 75}], [140, "sent", {"reached": "assist"}]]},
+    {"analyst": "tomas", "ticket": "TKT-44021", "assist": "draft", "events": [[0, "opened"], [8, "evidence_clicked"], [14, "assist_in_view"], [19, "assist_opened"], [33, "draft_discarded"], [37, "typed"], [102, "sent", {"reached": "assist"}]]},
+    {"analyst": "tomas", "ticket": "TKT-44010", "assist": "none", "events": [[0, "opened"], [10, "evidence_clicked"], [25, "typed"], [90, "sent", {"reached": "note"}]]},
+    {"analyst": "tomas", "ticket": "TKT-44026", "assist": "none", "events": [[0, "opened"], [6, "typed"], [60, "sent", {"reached": "note"}]]},
+    {"analyst": "tomas", "ticket": "TKT-48590", "assist": "none", "events": [[0, "opened"], [11, "evidence_clicked"], [30, "typed"], [120, "sent", {"reached": "note"}]]},
+    {"analyst": "tomas", "ticket": "TKT-44005", "assist": "none", "events": [[0, "opened"], [9, "evidence_clicked"], [22, "typed"], [105, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-48213", "assist": "draft", "events": [[0, "opened"], [5, "evidence_clicked"], [12, "typed"], [70, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-44047", "assist": "draft", "events": [[0, "opened"], [4, "typed"], [55, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-44021", "assist": "draft", "events": [[0, "opened"], [7, "evidence_clicked"], [15, "typed"], [64, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-44010", "assist": "none", "events": [[0, "opened"], [8, "evidence_clicked"], [20, "typed"], [85, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-44026", "assist": "none", "events": [[0, "opened"], [5, "typed"], [48, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-48590", "assist": "none", "events": [[0, "opened"], [14, "evidence_clicked"], [33, "typed"], [130, "sent", {"reached": "note"}]]},
+    {"analyst": "meera", "ticket": "TKT-44005", "assist": "none", "events": [[0, "opened"], [10, "evidence_clicked"], [26, "typed"], [111, "sent", {"reached": "note"}]]},
+    {"analyst": "joel", "ticket": "TKT-48213", "assist": "draft", "events": [[0, "opened"], [10, "assist_in_view"], [15, "assist_opened"], [22, "evidence_clicked"], [30, "draft_used", {"edit_pct": 0}], [35, "sent", {"reached": "assist"}]]},
+    {"analyst": "joel", "ticket": "TKT-44047", "assist": "draft", "events": [[0, "opened"], [8, "typed"], [41, "assist_in_view"], [97, "sent", {"reached": "assist"}]]},
+    {"analyst": "joel", "ticket": "TKT-44021", "assist": "draft", "events": [[0, "opened"], [6, "evidence_clicked"], [11, "assist_in_view"], [16, "assist_opened"], [29, "draft_discarded"], [33, "typed"], [80, "sent", {"reached": "assist"}]]},
+    {"analyst": "joel", "ticket": "TKT-44010", "assist": "none", "events": [[0, "opened"], [9, "evidence_clicked"], [21, "typed"], [88, "sent", {"reached": "note"}]]},
+    {"analyst": "joel", "ticket": "TKT-44026", "assist": "none", "events": [[0, "opened"], [7, "typed"], [52, "sent", {"reached": "note"}]]},
+    {"analyst": "joel", "ticket": "TKT-48590", "assist": "none", "events": [[0, "opened"], [12, "evidence_clicked"], [29, "typed"], [118, "sent", {"reached": "note"}]]},
+    {"analyst": "joel", "ticket": "TKT-44005", "assist": "none", "events": [[0, "opened"], [9, "evidence_clicked"], [24, "typed"], [99, "sent", {"reached": "note"}]]}
+  ]
+}

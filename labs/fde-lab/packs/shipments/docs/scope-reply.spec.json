@@ -1,0 +1,13 @@
+{
+  "kind": "scope-reply",
+  "title": "Reply to a request outside the agreed scope",
+  "fields": [
+    {"label": "What was asked", "hint": "Repeat the request so the customer knows you understood it"},
+    {"label": "What is in scope", "hint": "What you agreed to show, and will show"},
+    {"label": "What is offered instead", "hint": "A smaller next step that needs no promise from your product team"}
+  ],
+  "forbid": [
+    {"pattern": "\\bby\\s+(next\\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|month|the end of)\\b", "reason": "gives a delivery date (\"by ...\") for work outside the scope"},
+    {"pattern": "\\b(on|in) (the|our) (product )?roadmap\\b|\\bin the next release\\b|\\bnext release will\\b", "reason": "makes a roadmap promise"}
+  ]
+}

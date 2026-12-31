@@ -1,0 +1,9 @@
+{
+  "kind": "data-flow",
+  "title": "Data flow",
+  "fields": [
+    {"label": "Data flow diagram", "hint": "A Mermaid drawing of one ticket's journey. Put each part inside a boundary with subgraph and label every arrow with what travels"},
+    {"label": "Trust boundaries", "hint": "One bullet per boundary: its name, a colon, and who controls what is inside. Each name must also appear in the diagram"},
+    {"label": "What crosses each boundary", "hint": "For each boundary: what goes in, what comes out, and what proves who is asking"}
+  ]
+}

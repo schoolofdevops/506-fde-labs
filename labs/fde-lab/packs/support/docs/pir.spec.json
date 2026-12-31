@@ -1,0 +1,44 @@
+{
+  "kind": "pir",
+  "title": "Post-incident review",
+  "fields": [
+    {
+      "label": "Impact",
+      "hint": "How many tickets and which, how the list was made, and how long it lasted"
+    },
+    {
+      "label": "What is known",
+      "hint": "What happened, in a short paragraph, in terms of systems and not people"
+    },
+    {
+      "label": "What is not known",
+      "hint": "What the traces cannot tell you, and how you would find out"
+    },
+    {
+      "label": "Timeline",
+      "hint": "The events in order, from the timeline command. Names of systems, not names of people"
+    },
+    {
+      "label": "Contributing causes",
+      "hint": "What in the system let this happen unnoticed, such as a health check that asks only whether the page is up"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns the follow-ups, and for each follow-up who does it"
+    },
+    {
+      "label": "Regression test",
+      "hint": "The test file and the test function that fail on the old behaviour and pass on the new, for example app/tests/test_incident_rules.py"
+    },
+    {
+      "label": "Next update time",
+      "hint": "When the follow-ups are next reviewed, as a date or a condition"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

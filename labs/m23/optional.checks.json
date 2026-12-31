@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m23-solution-optional",
+      "describe": "in the reference files the changed-feed fault turns every purchase order into a held record with the numbers still adding up, switching it off puts the records back, and the reference self-assessment passes the scoring checklist",
+      "run": "labs/m23/run_check.sh solution optional",
+      "assert": {
+        "contains": "PASS m23-optional"
+      },
+      "hint": "Read the FAIL line: it names the part (feed or score) and what it found, such as records not held back with the fault on, or a score above its maximum."
+    },
+    {
+      "id": "m23-solution-refusals",
+      "describe": "copies of the reference files with points above a maximum, with a yes to a correction question and with a plan of eleven hours are each refused with the command's own message; only a temp folder is written",
+      "run": "labs/m23/run_check.sh solution refusals",
+      "assert": {
+        "contains": "PASS m23-refusals"
+      },
+      "hint": "Read the FAIL line: it names the copy that was not refused or the message that did not match."
+    }
+  ]
+}

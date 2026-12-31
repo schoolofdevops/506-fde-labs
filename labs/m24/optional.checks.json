@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m24-solution-optional",
+      "describe": "in the reference files the three-minute demo script passes its five rules and the three stories pass their eight",
+      "run": "labs/m24/run_check.sh solution optional",
+      "assert": {
+        "contains": "PASS m24-optional"
+      },
+      "hint": "Read the FAIL line: it names the part (demo or stories) and what it found, such as a script over three minutes or a story with no decision of the log."
+    },
+    {
+      "id": "m24-solution-refusals",
+      "describe": "copies of the reference files with a script of 700 words, a script that never says simulated, a debugging story with no cause, a customer-facing story with a tool word, a path of someone's machine and a wrong figure are each refused with the command's own message; only a temp folder is written",
+      "run": "labs/m24/run_check.sh solution refusals",
+      "assert": {
+        "contains": "PASS m24-refusals"
+      },
+      "hint": "Read the FAIL line: it names the copy that was not refused or the message that did not match."
+    }
+  ]
+}

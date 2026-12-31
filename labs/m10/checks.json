@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "id": "m10-message-opens-the-lab",
+      "describe": "the customer's message opens the lab and names the three conditions and the off switch",
+      "run": "cd labs/fde-lab && uv run fde message support assist-request",
+      "assert": { "matches": "Anjali[\\s\\S]*on the page[\\s\\S]*policy[\\s\\S]*nothing to answer from[\\s\\S]*turn the drafting off" }
+    },
+    {
+      "id": "m10-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the recorded answers and the starting gaps pass",
+      "run": "cd labs/fde-lab && uv run pytest tests/test_m10.py",
+      "assert": { "matches": "^\\d+ passed" }
+    },
+    {
+      "id": "m10-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with the database, the sandbox and the model endpoint started from cold, a wrong category and an unknown citation reach the page, the draft follows a past resolution against the policy, and a ticket with no article still gets a draft",
+      "run": "labs/m10/run_check.sh start core; true",
+      "assert": { "contains": "FAIL m10-assist: not yet right: tests, structured, citations, conflict, thin, usage" }
+    },
+    {
+      "id": "m10-start-still-works-where-the-answer-is-usable",
+      "describe": "the starting files already offer a cited draft for a usable answer and already fall back to the evidence panel when a switch is off or the endpoint is out",
+      "run": "labs/m10/run_check.sh start core; true",
+      "assert": { "matches": "PASS draft[\\s\\S]*PASS fallback" }
+    },
+    {
+      "id": "m10-solution-passes",
+      "describe": "in a scratch copy of the reference files every part passes: checked classification, cited draft, the governing source, thin evidence to a person with no model call, both fallbacks and the usage events",
+      "run": "labs/m10/run_check.sh solution core",
+      "assert": { "contains": "PASS m10-assist" }
+    },
+    {
+      "id": "m10-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m10/run_check.sh solution core",
+      "assert": { "contains": "PASS m10-assist" }
+    },
+    {
+      "id": "m10-output-and-governing-tests-need-nothing-running",
+      "describe": "the reference tests for the model's answers and the governing rule pass with every service stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m10/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_ai_output.py app/tests/test_governing.py -q -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": { "matches": "^18 passed" }
+    },
+    {
+      "id": "m10-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": { "contains": "SAME-AS-START" }
+    },
+    {
+      "id": "m10-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610, 8613 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 8613 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": { "absent": "BUSY" }
+    }
+  ]
+}

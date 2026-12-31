@@ -1,0 +1,65 @@
+{
+  "task": "classify_ticket",
+  "ticket_id": "TKT-48377",
+  "note": "A usable answer.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-48377",
+      "subject": "Two users locked out after single sign-on change"
+    },
+    "categories": [
+      "data_export",
+      "login_access",
+      "billing",
+      "integrations",
+      "how_to",
+      "bug_report"
+    ],
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-48377",
+        "version": null,
+        "title": "Two users locked out after single sign-on change",
+        "authority": null,
+        "effective_date": "2026-10-06",
+        "detail": null
+      },
+      {
+        "id": "ev-entitlements-1",
+        "source": "entitlements",
+        "ref": "CUS-2210",
+        "version": null,
+        "title": "Standard plan",
+        "authority": null,
+        "effective_date": "2026-01-01",
+        "detail": "Plan standard, 25 seats, standard support. Exports: up to 10 a day."
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-204",
+        "version": 2,
+        "title": "Single sign-on lockout steps",
+        "authority": "runbook",
+        "effective_date": "2026-10-01",
+        "detail": "Re-check the sign-on settings, then reset the two locked users."
+      },
+      {
+        "id": "ev-documents-3",
+        "source": "documents",
+        "ref": "DOC-206",
+        "version": 1,
+        "title": "When the password reset email does not arrive",
+        "authority": "runbook",
+        "effective_date": "2026-10-05",
+        "detail": "Ask the user to check the spam folder, then resend the reset from Users. If it fails twice, set a temporary password."
+      }
+    ]
+  },
+  "output": "{\"category\": \"login_access\", \"confidence\": 0.95, \"decision\": \"draft\", \"evidence\": [\"ev-documents-1\"]}",
+  "prompt_tokens": 386,
+  "completion_tokens": 25,
+  "latency_ms": 405
+}

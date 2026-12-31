@@ -1,0 +1,11 @@
+{
+  "kind": "adr",
+  "title": "Architecture decision record",
+  "fields": [
+    {"label": "Context", "hint": "What is being decided and what forced it now: the rule, who set it, what it covers and what it does not"},
+    {"label": "Options", "hint": "At least three: vendor-hosted, customer-cloud and restricted-network. One line each on where the application and the model run and who holds the data"},
+    {"label": "Decision", "hint": "The option you recommend and the setting that puts it in force, with the number from your own run that shows it works"},
+    {"label": "Consequences", "hint": "What the customer gains and what it gives up, including what is not built yet and who owns it"},
+    {"label": "Fallback", "hint": "What the user sees when no model may answer, and what lets model calls come back on"}
+  ]
+}

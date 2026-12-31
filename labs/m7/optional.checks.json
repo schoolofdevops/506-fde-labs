@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "id": "m7-api-gaps-flow",
+      "describe": "the API answers 50 tickets for limit=500, sends modified_at and no updated_at, and answers 429 with Retry-After; an empty gap note is refused and the reference passes; a wrong 'used in code' answer is refused",
+      "run": "labs/m7/gaps_check.sh",
+      "assert": {
+        "contains": "PASS m7-gaps-flow"
+      }
+    },
+    {
+      "id": "m7-credentials-reference-matches-the-code",
+      "describe": "in a scratch copy, the reference credential list passes: the token is used, the database address is not, and the code agrees",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs $s/deliverables/support; cp -R labs/fde-lab/packs/support $s/packs/; cp labs/m7/solution/credential-list.md $s/deliverables/support/; cd labs/fde-lab && FDE_LAB_ROOT=$s uv run python scripts/check_m7.py credentials; rm -rf $s",
+      "assert": {
+        "contains": "PASS m7-credentials"
+      }
+    }
+  ]
+}

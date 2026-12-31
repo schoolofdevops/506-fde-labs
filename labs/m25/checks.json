@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "id": "m25-message-opens-the-lab",
+      "describe": "the product manager's message opens the lab: four interview formats, today's timed exercise with a failing test, the real answer and a clock, work alone, a clock that never fails you, and then the plan for the first ninety days",
+      "run": "cd labs/fde-lab && uv run fde message purchasing interview",
+      "assert": {
+        "matches": "Dmitri[\\s\\S]*four formats[\\s\\S]*Today is the timed exercise[\\s\\S]*the clock is for you[\\s\\S]*first ninety days"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such pack or message, labs/fde-lab/packs/purchasing/messages/interview.md is missing."
+    },
+    {
+      "id": "m25-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the two app trees, the reference files, the pack's new message, rules and document kinds, and the Makefile pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m25.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m25-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with nothing you write, the shipped exercise tests, your own test, the explanation, the plan and the clock record do not pass yet",
+      "run": "labs/m25/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m25-interview: not yet right: exercise, regression, explain, plan, timer"
+      },
+      "hint": "The starting files should fail exactly these five parts. If another part fails, a supplied file is broken; if one of these passes, a learner file is already in the scratch copy: compare labs/m25/start with labs/m25/solution."
+    },
+    {
+      "id": "m25-start-supplied-parts-pass",
+      "describe": "in the same scratch copy the supplied tests of the clock, the rules and the command lines pass, and the five parts the learner has work for fail in the order of the lab",
+      "run": "labs/m25/run_check.sh start core; true",
+      "assert": {
+        "matches": "PASS m25-tests[\\s\\S]*FAIL m25-exercise: 2 of 6 shipped tests do not pass with your reader: test_four_orders_are_expedited, test_the_rush_list_names_the_four_flagged_orders[\\s\\S]*FAIL m25-regression[\\s\\S]*FAIL m25-explain[\\s\\S]*FAIL m25-plan[\\s\\S]*FAIL m25-timer"
+      },
+      "hint": "tests needs nothing you write: a failure there means a supplied file under app/interview/ in the starting files is broken. The exercise line should name exactly the two tests of the lab."
+    },
+    {
+      "id": "m25-start-shipped-exercise-test-fails-in-two",
+      "describe": "the six shipped tests of the timed exercise give two failed and four passed in the starting files, for one cause",
+      "run": "s=$(mktemp -d) && cp -R labs/m25/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_exercise_orders.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^2 failed, 4 passed"
+      },
+      "hint": "Two tests should fail and four pass. If more fail, the answer builder or the reader is broken in the starting files; if fewer fail, the reader in labs/m25/start/app/exercise/orders.py has been fixed already."
+    },
+    {
+      "id": "m25-start-supplied-tests-pass",
+      "describe": "the six test files of the clock, the rules and the command lines pass in the starting files with nothing running: the learner writes none of that code",
+      "run": "s=$(mktemp -d) && cp -R labs/m25/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_interview_timer.py app/tests/test_interview_explain.py app/tests/test_interview_plan.py app/tests/test_interview_roleplay.py app/tests/test_interview_design.py app/tests/test_interview_cli.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no service and no learner file. A failure means a supplied file in app/interview/ or app/exercise/ in the starting files is broken, or the pack's interview.rules.json is missing."
+    },
+    {
+      "id": "m25-solution-passes",
+      "describe": "in a scratch copy of the reference files the supplied tests, the shipped exercise tests, your own test (red on the starting reader, green on the fix), the explanation, the plan and the clock record all pass",
+      "run": "labs/m25/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m25-interview"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a shipped test that does not pass or a rule that is not met."
+    },
+    {
+      "id": "m25-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m25/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m25-interview"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind in labs/fde-lab. The check writes only to a temp folder: look for a var/interview-timer.json or a deliverables/purchasing file the check read."
+    },
+    {
+      "id": "m25-solution-pure-tests-pass",
+      "describe": "the six supplied test files, the shipped exercise tests and the reference test of your own pass in the reference files with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m25/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_interview_timer.py app/tests/test_interview_explain.py app/tests/test_interview_plan.py app/tests/test_interview_roleplay.py app/tests/test_interview_design.py app/tests/test_interview_cli.py app/tests/test_exercise_orders.py app/tests/test_exercise_mine.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no service. A failure means the reference reader in labs/m25/solution/app/exercise/orders.py or a rule is wrong."
+    },
+    {
+      "id": "m25-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m25/start m25/solution m24/start m24/solution m23/start m23/solution m22/start m22/solution m21/start m21/solution m20/start m20/solution m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m(1[5-9]|2[0-5])/(start|solution)"
+      },
+      "hint": "Run: make restore-m25 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m25-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab (module 25 starts nothing, so this proves it left nothing)",
+      "run": "for p in 5460 8600 8610 8611 8612 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the practice services of an earlier module (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

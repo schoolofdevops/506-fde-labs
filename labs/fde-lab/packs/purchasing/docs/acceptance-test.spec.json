@@ -1,0 +1,32 @@
+{
+  "kind": "acceptance-test",
+  "title": "Acceptance test",
+  "fields": [
+    {
+      "label": "Decision to improve",
+      "hint": "One decision the buyer makes, in his words, that this work will improve. One decision, not a department or a goal"
+    },
+    {
+      "label": "Measure",
+      "hint": "What is counted, named as `uv run python -m app.practical baseline` names it, so that the ERP data can show it today"
+    },
+    {
+      "label": "Pass condition",
+      "hint": "Today's figure for that measure (the baseline) and how far it must fall, written as: from <baseline> to at most <target>. A promise to remove a problem entirely is not a pass condition"
+    },
+    {
+      "label": "Unit of measure",
+      "hint": "The unit every quantity in the test is counted in, and how the other unit converts to it, with a number"
+    },
+    {
+      "label": "Budget limit",
+      "hint": "The money limit the buyer gave you, with its figure, and what is done above it"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(eliminat\\w*|guarantee\\w*|never|zero stockouts?|no stockouts?)\\b",
+      "reason": "promises something the data cannot show"
+    }
+  ]
+}

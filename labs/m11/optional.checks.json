@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "id": "m11-mcp-server-starts-missing-and-ends-serving-the-same-tools",
+      "describe": "the starting work files have no MCP server; the reference serves the same tools and gives the same refusal",
+      "run": "labs/m11/run_check.sh start mcp; true; labs/m11/run_check.sh solution mcp",
+      "assert": {
+        "matches": "FAIL m11-mcp[\\s\\S]*PASS m11-mcp"
+      }
+    },
+    {
+      "id": "m11-lost-answer-writes-twice-then-once",
+      "describe": "after a lost answer the starting files write a second note; the reference finds the first and writes one",
+      "run": "labs/m11/run_check.sh start replay; true; labs/m11/run_check.sh solution replay",
+      "assert": {
+        "matches": "FAIL m11-replay[\\s\\S]*PASS m11-replay"
+      }
+    }
+  ]
+}

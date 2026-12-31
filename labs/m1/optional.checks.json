@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m1-ownership-flow",
+      "describe": "an empty ownership table is rejected, a filled one passes, and only then the reference unlocks",
+      "run": "labs/m1/ownership_check.sh",
+      "assert": { "contains": "PASS ownership-flow" }
+    },
+    {
+      "id": "m1-three-postings",
+      "describe": "three postings exist and each is labelled synthetic",
+      "run": "grep -l 'SYNTHETIC POSTING' labs/fde-lab/packs/m1/postings/*.md | wc -l",
+      "assert": { "matches": "^\\s*3\\s*$" }
+    },
+    {
+      "id": "m1-five-bridges",
+      "describe": "five bridge briefs exist",
+      "run": "ls labs/fde-lab/packs/m1/bridges/*.md | wc -l",
+      "assert": { "matches": "^\\s*5\\s*$" }
+    }
+  ]
+}

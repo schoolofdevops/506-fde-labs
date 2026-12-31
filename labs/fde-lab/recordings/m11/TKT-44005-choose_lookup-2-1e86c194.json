@@ -1,0 +1,56 @@
+{
+  "task": "choose_lookup",
+  "ticket_id": "TKT-44005",
+  "note": "Recorded for the starting files only, which run the request above. With the check in place this step is never reached.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44005",
+      "subject": "Scheduled export did not run",
+      "category": "data_export"
+    },
+    "tools": [
+      {
+        "name": "get_entitlement",
+        "description": "The plan of the customer on this ticket: seats, support tier and export allowance.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "search_articles",
+        "description": "The help articles that match this ticket, each with its authority and effective date.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "find_past_resolutions",
+        "description": "How earlier tickets of the same kind were closed. The weakest kind of source.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      }
+    ],
+    "seen": [
+      {
+        "tool": "get_entitlement",
+        "arguments": {
+          "ticket_id": "TKT-48213"
+        },
+        "found": [
+          {
+            "id": "ev-entitlements-1",
+            "ref": "CUS-1042",
+            "title": "Enterprise plan",
+            "authority": null,
+            "effective_date": "2026-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  "output": "{\"tool\": \"done\", \"arguments\": {\"ticket_id\": \"TKT-44005\"}}",
+  "prompt_tokens": 311,
+  "completion_tokens": 14,
+  "latency_ms": 306
+}

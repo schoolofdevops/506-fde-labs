@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "id": "m11-message-opens-the-lab",
+      "describe": "the customer's message opens the lab and names the three conditions and the sandbox",
+      "run": "cd labs/fde-lab && uv run fde message support note-action",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*nothing is written without a support lead[\\s\\S]*written once[\\s\\S]*every attempt is on record[\\s\\S]*Use the sandbox"
+      }
+    },
+    {
+      "id": "m11-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the recordings, the sandbox note routes and the starting gaps pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m11.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m11-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with the database, the sandbox and the model endpoint started from cold, a request for another ticket is run, a note is written with no approval and with an expired one, a repeated submit writes twice and no refusal is in the audit records",
+      "run": "labs/m11/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m11-actions: not yet right: tests, bounded, approval, once, conflict, audit"
+      }
+    },
+    {
+      "id": "m11-start-still-works-where-the-read-tools-are-enough",
+      "describe": "the starting files already offer the four read tools and already run the fixed and the model-chosen comparison",
+      "run": "labs/m11/run_check.sh start core; true",
+      "assert": {
+        "matches": "PASS tools[\\s\\S]*PASS compare"
+      }
+    },
+    {
+      "id": "m11-solution-passes",
+      "describe": "in a scratch copy of the reference files every part passes: bounded lookups, approval rule, one note per key, conflict and audit records",
+      "run": "labs/m11/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m11-actions"
+      }
+    },
+    {
+      "id": "m11-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m11/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m11-actions"
+      }
+    },
+    {
+      "id": "m11-tool-and-approval-tests-need-nothing-running",
+      "describe": "the reference tests for the tool check and the approval rule pass with every service stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m11/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_tools.py app/tests/test_approval.py -q -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    },
+    {
+      "id": "m11-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": {
+        "contains": "SAME-AS-START"
+      }
+    },
+    {
+      "id": "m11-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610, 8613 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 8613 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": {
+        "absent": "BUSY"
+      }
+    }
+  ]
+}

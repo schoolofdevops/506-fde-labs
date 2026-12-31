@@ -1,0 +1,10 @@
+{
+  "kind": "gap-assessment",
+  "title": "Target-role gap assessment",
+  "fields": [
+    {"label": "Target role", "hint": "The kind of role you are aiming for, from module 1"},
+    {"label": "What I did well this week", "hint": "With one piece of evidence from your own work"},
+    {"label": "Where I asked for help", "hint": "The step where you looked at the reference or got stuck"},
+    {"label": "One gap to close", "hint": "One skill, and how you will practise it"}
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m24-message-opens-the-lab",
+      "describe": "the product manager's message opens the lab: a repository a stranger can clone, a decision log, outcomes with labels, and nothing published for you",
+      "run": "cd labs/fde-lab && uv run fde message purchasing portfolio",
+      "assert": {
+        "matches": "Dmitri[\\s\\S]*First, a repository that a stranger can clone[\\s\\S]*Second, a decision log[\\s\\S]*Third, outcomes with labels[\\s\\S]*Nothing is published for you"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such pack or message, labs/fde-lab/packs/purchasing/messages/portfolio.md is missing."
+    },
+    {
+      "id": "m24-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the reference files, the pack's new message and rules, and the kit files pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m24.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m24-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with the repository the builder writes and nothing you write, the story rules, the git repository and the clean clone do not pass yet",
+      "run": "labs/m24/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m24-casestudy: not yet right: rules, repo, clone"
+      },
+      "hint": "The starting files should fail exactly these three parts. If another part fails, a supplied file is broken; if one of these passes, a learner file is already in the scratch copy: compare labs/m24/start with labs/m24/solution."
+    },
+    {
+      "id": "m24-start-supplied-parts-pass",
+      "describe": "in the same scratch copy the builder's refusal of secrets, the figures, and the documented failure of a clone made with the starter .gitignore all pass, so the starting files fail only where the learner has work to do",
+      "run": "labs/m24/run_check.sh start core; true",
+      "assert": {
+        "matches": "PASS m24-tests[\\s\\S]*PASS m24-sources[\\s\\S]*FAIL m24-rules[\\s\\S]*PASS m24-figures[\\s\\S]*FAIL m24-repo[\\s\\S]*FAIL m24-clone[\\s\\S]*PASS m24-trap"
+      },
+      "hint": "tests, sources, figures and trap need nothing you write. A failure there means a supplied file under app/casestudy/ in the starting files is broken."
+    },
+    {
+      "id": "m24-start-tests-without-gaps-pass",
+      "describe": "the six test files of the module pass in the starting files with nothing running: the learner writes no code",
+      "run": "s=$(mktemp -d) && cp -R labs/m24/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_casestudy_sources.py app/tests/test_casestudy_figures.py app/tests/test_casestudy_rules.py app/tests/test_casestudy_build.py app/tests/test_casestudy_story.py app/tests/test_casestudy_cli.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no service and no learner file. A failure means a supplied file in app/casestudy/ in the starting files is broken, or git is not installed."
+    },
+    {
+      "id": "m24-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the secret refusals, the eight rules, the figures, the git repository, the clean clone and the documented trap all pass",
+      "run": "labs/m24/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m24-casestudy"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a rule that is not met or a file git does not track."
+    },
+    {
+      "id": "m24-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m24/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m24-casestudy"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind in labs/fde-lab. The check writes only to a temp folder: look for a case-study/ folder in labs/fde-lab that the check read."
+    },
+    {
+      "id": "m24-solution-pure-tests-pass",
+      "describe": "the six test files of the module pass in the reference files with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m24/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_casestudy_sources.py app/tests/test_casestudy_figures.py app/tests/test_casestudy_rules.py app/tests/test_casestudy_build.py app/tests/test_casestudy_story.py app/tests/test_casestudy_cli.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database and no service. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m24-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m24/start m24/solution m23/start m23/solution m22/start m22/solution m21/start m21/solution m20/start m20/solution m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m(1[5-9]|2[0-4])/(start|solution)"
+      },
+      "hint": "Run: make restore-m24 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m24-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab (module 24 starts nothing, so this proves it left nothing)",
+      "run": "for p in 5460 8600 8610 8611 8612 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the practice services of an earlier module (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

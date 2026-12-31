@@ -1,0 +1,9 @@
+{
+  "kind": "note",
+  "title": "Note",
+  "fields": [
+    {"label": "Request", "hint": "What was asked, in one or two sentences"},
+    {"label": "Decision"},
+    {"label": "Owner"}
+  ]
+}

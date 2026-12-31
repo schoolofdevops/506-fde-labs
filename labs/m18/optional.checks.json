@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m18-solution-escalation",
+      "describe": "in the reference files the reply to the executive escalation passes its check, quotes counts that the report prints, has a date, and a copy with blame wording fails",
+      "run": "labs/m18/run_check.sh solution escalation",
+      "assert": {
+        "contains": "PASS m18-escalation"
+      },
+      "hint": "Read the FAIL line: it names the section that is empty, the counts that are not in the report, or the missing date."
+    },
+    {
+      "id": "m18-solution-drill",
+      "describe": "in the reference files the three incident documents of the drill pass their checks and the review names a regression test that exists",
+      "run": "labs/m18/run_check.sh solution drill",
+      "assert": {
+        "contains": "PASS m18-drill"
+      },
+      "hint": "Read the FAIL line: it names the document and the section that is empty, or the test the review names that does not exist."
+    }
+  ]
+}

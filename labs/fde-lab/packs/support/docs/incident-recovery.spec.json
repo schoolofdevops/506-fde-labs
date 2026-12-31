@@ -1,0 +1,28 @@
+{
+  "kind": "incident-recovery",
+  "title": "Recovery update",
+  "fields": [
+    {
+      "label": "Impact",
+      "hint": "What was affected and for how long, with the ticket ids from the affected list and what each person was shown"
+    },
+    {
+      "label": "What is known",
+      "hint": "What happened in three or four plain sentences, in time order, and what is back to normal with the check that shows it, with the number from your own run"
+    },
+    {
+      "label": "What is not known",
+      "hint": "What is still open, and what stays restricted until it is settled"
+    },
+    {
+      "label": "Next update time",
+      "hint": "When the review will be shared, and who owns each next step"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

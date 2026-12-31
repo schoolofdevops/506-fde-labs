@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "id": "m2-call-list",
+      "describe": "the call list names the five orders with a missing scan",
+      "run": "labs/m2/with_carrier.sh python call_list.py",
+      "assert": { "matches": "5 orders need a call[\\s\\S]*ORD-10028[^\\n]*never scanned" }
+    },
+    {
+      "id": "m2-prediction-note-flow",
+      "describe": "an empty prediction note is rejected and a filled one passes",
+      "run": "labs/m2/prediction_note_check.sh",
+      "assert": { "contains": "PASS prediction-note-flow" }
+    }
+  ]
+}

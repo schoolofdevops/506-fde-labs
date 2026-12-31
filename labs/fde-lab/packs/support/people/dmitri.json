@@ -1,0 +1,45 @@
+{
+  "person": "dmitri",
+  "name": "Dmitri",
+  "role": "Product manager at Quillstone (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Please ask about something specific."
+  ],
+  "facts": [
+    {
+      "id": "role",
+      "triggers": [
+        "role|job|product|manager"
+      ],
+      "answer": "I am the product manager at Quillstone. I decide what the product team builds."
+    },
+    {
+      "id": "other_customer",
+      "triggers": [
+        "other|another|similar|elsewhere|reuse"
+      ],
+      "answer": "Another customer, a logistics firm, has asked for almost the same thing. They use a different ticket system. So the part that talks to the ticket system must stay separate from the rest."
+    },
+    {
+      "id": "support_owner",
+      "triggers": [
+        "escalat|handover|after|break|owner|own"
+      ],
+      "answer": "After the pilot, Corvane's requests come to me. I own the relationship and I assign an engineer."
+    },
+    {
+      "id": "roadmap",
+      "triggers": [
+        "roadmap|release|feature|build"
+      ],
+      "answer": "I cannot promise anything on the roadmap before the pilot results are in."
+    },
+    {
+      "id": "renewal",
+      "triggers": [
+        "why|win|deal|contract|renew"
+      ],
+      "answer": "Corvane renews in the spring. A good pilot matters to us."
+    }
+  ]
+}

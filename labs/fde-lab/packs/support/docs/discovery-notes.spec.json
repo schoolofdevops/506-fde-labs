@@ -1,0 +1,22 @@
+{
+  "kind": "discovery-notes",
+  "title": "Discovery notes",
+  "fields": [
+    {
+      "label": "Observed facts",
+      "hint": "Things you heard from a named person or saw in a real ticket. Write who said it or which ticket"
+    },
+    {
+      "label": "Assumptions",
+      "hint": "Things you believe but have not seen. Say what would confirm each one"
+    },
+    {
+      "label": "Three real examples",
+      "hint": "The three past tickets, one line each: what took the time"
+    },
+    {
+      "label": "Open questions",
+      "hint": "What you still need to ask, and who can answer"
+    }
+  ]
+}

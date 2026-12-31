@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "id": "m15-message-opens-the-lab",
+      "describe": "the VP of support's message opens the lab: one command that says whether a version is fit to release, a hidden run beside the current page, a small group, and a rollback that keeps the evidence panel",
+      "run": "cd labs/fde-lab && uv run fde message support staged-release",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*tests, and the evaluation[\\s\\S]*beside the current page[\\s\\S]*Tomas alone[\\s\\S]*take it back[\\s\\S]*evidence panel[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/staged-release.md is missing."
+    },
+    {
+      "id": "m15-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting gap and the kit files pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m15.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m15-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the tests fail, the gate fails, and with the starting rules the new version is shown to everyone and nothing ever rolls back",
+      "run": "labs/m15/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m15-release: not yet right: tests, gate, shadow, opt-in, rollback"
+      },
+      "hint": "The starting files should fail every part of the core check. If one part passes, a file the learner writes already holds its answer: compare labs/m15/start with labs/m15/solution."
+    },
+    {
+      "id": "m15-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the fingerprint, the gate's verdict and shadow mode) pass",
+      "run": "s=$(mktemp -d) && cp -R labs/m15/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_release_gate.py app/tests/test_release_shadow.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/release/ in the starting files is broken."
+    },
+    {
+      "id": "m15-start-rule-tests-fail",
+      "describe": "the starting tests of the two release rules fail 6 of 11: the starting functions show the new version to everyone and never roll back",
+      "run": "s=$(mktemp -d) && cp -R labs/m15/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_release_rules.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^6 failed, 5 passed"
+      },
+      "hint": "6 tests should fail until the two rules are written. A different count means a test or a starting function changed."
+    },
+    {
+      "id": "m15-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the gate, shadow mode, the opt-in group and the rollback all pass",
+      "run": "labs/m15/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m15-release"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a page that showed the assist in shadow mode."
+    },
+    {
+      "id": "m15-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m15/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m15-release"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (a stage, a gate record, a slowed model endpoint). Read what the first run left in app.release_state."
+    },
+    {
+      "id": "m15-solution-pure-tests-pass",
+      "describe": "the pure reference tests (the two rules, the fingerprint, the gate's verdict, shadow mode) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m15/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_release_rules.py app/tests/test_release_gate.py app/tests/test_release_shadow.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m15-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m15/start m14/start m14/solution m13/start m13/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m1[345]/(start|solution)"
+      },
+      "hint": "Run: make restore-m15 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m15-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

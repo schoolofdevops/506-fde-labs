@@ -1,0 +1,13 @@
+{
+  "kind": "release-recommendation",
+  "title": "Release recommendation",
+  "fields": [
+    {"label": "Improvement", "hint": "One case or group of cases where the candidate is better than the baseline, with the case ids and the counts"},
+    {"label": "Regression", "hint": "One case or group of cases where the candidate is worse, with the case ids, the counts and what you would do about it"},
+    {"label": "Abstain reason", "hint": "Where you cannot judge, why not, and what would let you judge"},
+    {"label": "Counts by category", "hint": "Cases, passes, fails and abstains per category, copied from the report with the set and its version"},
+    {"label": "Latency", "hint": "The p50 and p95 of the model's answers for both systems, and what it means for the analyst waiting"},
+    {"label": "Cost per accepted task", "hint": "Cost units per accepted task for both systems, and what the figure includes"},
+    {"label": "Recommendation", "choices": ["release", "hold", "release with a condition"]}
+  ]
+}

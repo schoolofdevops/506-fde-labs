@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "id": "m5-ticket-history-message",
+      "describe": "the customer's message about the ticket history is served",
+      "run": "cd labs/fde-lab && uv run fde message support ticket-history",
+      "assert": { "contains": "where the time goes" }
+    },
+    {
+      "id": "m5-check-skips-when-database-is-down",
+      "describe": "with the database stopped, the check script exits 2 with a SKIP line",
+      "run": "cd labs/fde-lab && docker compose down >/dev/null 2>&1; uv run python scripts/check_m5.py ../m5/solution; echo \"exit=$?\"",
+      "assert": { "matches": "SKIP m5-bottleneck: the database is not running[\\s\\S]*exit=2" }
+    },
+    {
+      "id": "m5-database-starts-and-is-seeded",
+      "describe": "make db-up starts the database from cold and the seed holds 6200 tickets",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; docker compose exec -T postgres psql -U lab -d fde -At -c \"SELECT count(*) FROM customer.tickets\"",
+      "assert": { "matches": "^\\s*6200\\s*$" }
+    },
+    {
+      "id": "m5-three-traced-tickets-are-present",
+      "describe": "the three tickets traced in module 4 are in the ticket history",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; docker compose exec -T postgres psql -U lab -d fde -At -c \"SELECT ticket_id || ' ' || customer_id || ' ' || category FROM customer.tickets WHERE ticket_id IN ('TKT-48213','TKT-48377','TKT-48590') ORDER BY 1\"",
+      "assert": { "matches": "TKT-48213 CUS-1042 data_export\\s+TKT-48377 CUS-2210 login_access\\s+TKT-48590 CUS-0877 billing" }
+    },
+    {
+      "id": "m5-customer-schema-is-read-only",
+      "describe": "the lab user cannot write to the customer schema",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; docker compose exec -T postgres psql -U lab -d fde -c \"DELETE FROM customer.tickets\" 2>&1; true",
+      "assert": { "contains": "permission denied for table tickets" }
+    },
+    {
+      "id": "m5-start-fails-all-four-parts",
+      "describe": "the starting files fail the averages, medians, gaps and workflow parts",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; rm -rf scratch-m5 && mkdir scratch-m5 && FDE_LAB_ROOT=\"$PWD/scratch-m5\" uv run python scripts/check_m5.py ../m5/start; true",
+      "assert": { "contains": "FAIL m5-bottleneck: not yet right: averages, medians, gaps, workflow" }
+    },
+    {
+      "id": "m5-solution-passes",
+      "describe": "the reference solution passes all four parts",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; uv run python scripts/check_m5.py ../m5/solution",
+      "assert": { "contains": "PASS m5-bottleneck" }
+    },
+    {
+      "id": "m5-finding-median-beats-average",
+      "describe": "in data export the average queue time is far above the median",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; docker compose exec -T postgres psql -U lab -d fde -At -c \"SELECT round(avg(queue_minutes),1) || ' ' || percentile_cont(0.5) WITHIN GROUP (ORDER BY queue_minutes) FROM customer.tickets JOIN customer.time_spent USING (ticket_id) WHERE category='data_export'\"",
+      "assert": { "matches": "^251\\.9 130\\.5\\s*$" }
+    },
+    {
+      "id": "m5-database-stops",
+      "describe": "make db-down stops the database and frees its memory",
+      "run": "cd labs/fde-lab && make db-down >/dev/null 2>&1; docker compose ps -q postgres | wc -l; rm -rf scratch-m5",
+      "assert": { "matches": "^\\s*0\\s*$" }
+    }
+  ]
+}

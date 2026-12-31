@@ -1,0 +1,9 @@
+{
+  "kind": "api-gaps",
+  "title": "Gaps in the ticketing API notes",
+  "fields": [
+    {"label": "Page size", "hint": "What the notes say about how many tickets one page holds, what the API really does, and the call that showed it"},
+    {"label": "Field name", "hint": "A field the notes name differently from the API, with both names and the call that showed it"},
+    {"label": "Error response", "hint": "An answer the API gives that the notes never mention, with the call that showed it"}
+  ]
+}

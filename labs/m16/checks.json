@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m16-message-opens-the-lab",
+      "describe": "the VP of support's message opens the lab: one request followed across every system, a short list of measures with how each is counted, an alert that says what to decide, and nothing secret in a trace",
+      "run": "cd labs/fde-lab && uv run fde message support observability",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*show me everything it touched[\\s\\S]*how each number is counted[\\s\\S]*what I or Kenji have to decide[\\s\\S]*never hold a key[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/observability.md is missing."
+    },
+    {
+      "id": "m16-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting gap and the kit files pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m16.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m16-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the tracing and the privacy check work, and the tests, the stale-data measure and the alert do not yet",
+      "run": "labs/m16/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m16-observability: not yet right: tests, measures, alert"
+      },
+      "hint": "The starting files should fail exactly these three parts. If another part fails, a supplied file is broken; if one of these passes, a file the learner writes already holds its answer: compare labs/m16/start with labs/m16/solution."
+    },
+    {
+      "id": "m16-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the spans, the report, the privacy scan and the metric instruments) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m16/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/observe/ in the starting files is broken."
+    },
+    {
+      "id": "m16-start-rule-tests-fail",
+      "describe": "the starting tests of the two rules fail 8 of 16: the starting functions say everything is fresh and never alert",
+      "run": "s=$(mktemp -d) && cp -R labs/m16/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_observe_rules.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^8 failed, 8 passed"
+      },
+      "hint": "8 tests should fail until the two rules are written. A different count means a test or a starting function changed."
+    },
+    {
+      "id": "m16-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the trace, the privacy check, the measures and the alerts all pass",
+      "run": "labs/m16/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m16-observability"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a trace that is missing a boundary."
+    },
+    {
+      "id": "m16-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m16/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m16-observability"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (a slowed model endpoint, spans from the first run, a switched-off generation). Run: make m16-migrate and fde fault model off."
+    },
+    {
+      "id": "m16-solution-pure-tests-pass",
+      "describe": "the pure reference tests (the two rules, the spans, the report, the privacy scan and the metric instruments) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m16/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_observe_rules.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m16-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m16/start m15/start m15/solution m14/start m14/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m1[456]/(start|solution)"
+      },
+      "hint": "Run: make restore-m16 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m16-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

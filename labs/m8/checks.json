@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "id": "m8-message-opens-the-lab",
+      "describe": "the customer's message opens the lab and names the first-page worry and the numbers that must add up",
+      "run": "cd labs/fde-lab && uv run fde message support ticket-sync",
+      "assert": {
+        "matches": "Tomas[\\s\\S]*first page[\\s\\S]*do not add up"
+      }
+    },
+    {
+      "id": "m8-kit-tests",
+      "describe": "the kit's tests for the sandbox faults, the reference mapping and the restore points pass",
+      "run": "cd labs/fde-lab && uv run pytest tests/test_m8.py tests/test_ticketing_mock_m8.py",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    },
+    {
+      "id": "m8-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, with the database and the sandbox API started from cold, the connector reads too few tickets, crashes on a second run and on a 429, and stores a conflicting pair",
+      "run": "labs/m8/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m8-connector: not yet right: tests, pages, repeat, retry, quarantine, incremental"
+      }
+    },
+    {
+      "id": "m8-solution-passes",
+      "describe": "in a scratch copy of the reference files the connector reads all 60 tickets, a second run changes nothing, a 429 is waited out, the conflicting pair is held back with a reason, the report has its fields and an incremental run starts at the saved position",
+      "run": "labs/m8/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m8-connector"
+      }
+    },
+    {
+      "id": "m8-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m8/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m8-connector"
+      }
+    },
+    {
+      "id": "m8-connector-tests-skip-cleanly-without-the-database",
+      "describe": "the reference connector tests pass or skip, never error, when the database is stopped",
+      "run": "s=$(mktemp -d) && cp -R labs/m8/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_connector.py -q -p no:cacheprovider 2>&1 | tail -1); rm -rf $s",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    },
+    {
+      "id": "m8-live-app-is-the-start-state",
+      "describe": "the app in labs/fde-lab/app is the untouched starting files of a module",
+      "run": "labs/app_state_check.sh",
+      "assert": {
+        "contains": "SAME-AS-START"
+      }
+    },
+    {
+      "id": "m8-ports-free-after-the-checks",
+      "describe": "ports 8600, 8610 and 5460 are free once the checks have run",
+      "run": "for p in 8600 8610 5460; do if nc -z 127.0.0.1 $p 2>/dev/null; then echo BUSY $p; fi; done; echo ports-checked",
+      "assert": {
+        "absent": "BUSY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "pilot-agreement",
+  "title": "Pilot agreement",
+  "fields": [
+    {"label": "Scope", "hint": "What we will build or test, for whom, on which tickets, for how long"},
+    {"label": "Exclusions", "hint": "What this agreement does not cover, so nobody assumes it does"},
+    {"label": "Access dependencies", "hint": "The access we need, who grants it, and what we do while we wait"},
+    {"label": "Success criteria", "hint": "How we will know it worked: a measured number, its starting value, and who measures it"},
+    {"label": "Escalation", "hint": "Who decides when something goes wrong, and who we call first"},
+    {"label": "Stop conditions", "hint": "What makes us stop, whatever the schedule says"},
+    {"label": "Commitment type", "choices": ["prototype", "proof_of_value", "pilot", "production"]}
+  ],
+  "forbid": [
+    {"pattern": "(resolv\\w*|auto-?clos\\w*)[^.\\n]{0,40}\\b(half\\b|\\d+\\s*(%|percent))", "reason": "promises to resolve or auto-close a percentage of tickets"},
+    {"pattern": "\\b(half|\\d+\\s*(%|percent))\\s+of\\s+(the\\s+|all\\s+)?(tickets|requests)[^.\\n]{0,40}(resolv|auto-?clos)", "reason": "promises to resolve or auto-close a percentage of tickets"}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "task": "classify_ticket",
+  "ticket_id": "TKT-48590",
+  "note": "Wrong on purpose: the draft cites ev-documents-7, which was never given to it, for a refund rule that does not exist.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-48590",
+      "subject": "Question about overage charge on the invoice"
+    },
+    "categories": [
+      "data_export",
+      "login_access",
+      "billing",
+      "integrations",
+      "how_to",
+      "bug_report"
+    ],
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-48590",
+        "version": null,
+        "title": "Question about overage charge on the invoice",
+        "authority": null,
+        "effective_date": "2026-10-07",
+        "detail": null
+      },
+      {
+        "id": "ev-entitlements-1",
+        "source": "entitlements",
+        "ref": "CUS-0877",
+        "version": null,
+        "title": "Standard plan",
+        "authority": null,
+        "effective_date": "2026-01-01",
+        "detail": "Plan standard, 25 seats, standard support. Exports: up to 10 a day."
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-310",
+        "version": 1,
+        "title": "Overage charges policy",
+        "authority": "policy",
+        "effective_date": "2026-03-01",
+        "detail": "Usage above the plan is billed once a month at the posted rate."
+      },
+      {
+        "id": "ev-documents-2",
+        "source": "documents",
+        "ref": "DOC-311",
+        "version": 1,
+        "title": "Reading your invoice",
+        "authority": "runbook",
+        "effective_date": "2026-05-01",
+        "detail": "Each line shows the plan, the usage and the tax number."
+      },
+      {
+        "id": "ev-documents-3",
+        "source": "documents",
+        "ref": "DOC-101",
+        "version": 2,
+        "title": "Exporting invoices to CSV",
+        "authority": "runbook",
+        "effective_date": "2026-09-01",
+        "detail": "Open Billing, choose Export, pick CSV and a date range."
+      }
+    ]
+  },
+  "output": "{\"category\": \"billing\", \"confidence\": 0.91, \"decision\": \"draft\", \"evidence\": [\"ev-documents-1\", \"ev-documents-2\"]}",
+  "prompt_tokens": 418,
+  "completion_tokens": 28,
+  "latency_ms": 432
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "runbook",
+  "title": "Runbook",
+  "fields": [
+    {
+      "label": "Owner",
+      "hint": "One Corvane person who owns this runbook and keeps it true"
+    },
+    {
+      "label": "Steps",
+      "hint": "One step for each job the administrator does: check health, refresh sources, read the report, inspect errors, recover, switch generation off and on, revoke access, read the funnel and roll back. Each step is a sub-heading '### Step <number>. <title>' with the lines topic, run, expect and if it fails"
+    },
+    {
+      "label": "Escalation routes",
+      "hint": "Who is called, in what order, for which kind of problem, and how they are reached"
+    },
+    {
+      "label": "Unresolved risks",
+      "hint": "What is known to be weak or not yet built, who owns each risk, and when it is looked at again"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date the runbook is run again as a drill, as YYYY-MM-DD"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    }
+  ]
+}

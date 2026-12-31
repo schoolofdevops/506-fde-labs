@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m23-message-opens-the-lab",
+      "describe": "the product manager's message opens the lab: a first interview, one decision chosen with an acceptance test, a plan for the twelve hours that names one reused component and where reuse stops",
+      "run": "cd labs/fde-lab && uv run fde message purchasing kickoff",
+      "assert": {
+        "matches": "Dmitri[\\s\\S]*First, a first interview[\\s\\S]*Second, one decision chosen[\\s\\S]*Third, a plan for the twelve hours[\\s\\S]*Nothing here buys anything"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such pack or message, labs/fde-lab/packs/purchasing/messages/kickoff.md is missing."
+    },
+    {
+      "id": "m23-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the practice ERP, customer pack three, the reference documents and the kit files pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m23.py tests/test_erp_seed.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m23-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files with none of the learner's files, the practice ERP, the interview and the baselines pass, and the profile, the contract, the reading of the ERP, the acceptance test and the plan do not pass yet",
+      "run": "labs/m23/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m23-capstone: not yet right: profile, contract, run, accept, plan"
+      },
+      "hint": "The starting files should fail exactly these five parts. If another part fails, a supplied file is broken; if one of these passes, a learner file is already in the scratch copy: compare labs/m23/start with labs/m23/solution."
+    },
+    {
+      "id": "m23-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the acceptance rules, the plan rules, the measures, the self-assessment, the profiles of module 22 and the mapping) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m23/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_practical_accept.py app/tests/test_practical_plan.py app/tests/test_practical_measures.py app/tests/test_practical_score.py app/tests/test_reuse_profile.py app/tests/test_reuse_mapping.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/practical/ in the starting files is broken."
+    },
+    {
+      "id": "m23-start-contract-fails-without-a-profile",
+      "describe": "the six contract tests for the third source stop at setup in the starting files because the profile has not been written (pytest counts six errors, no test passes; each says where to find the starter)",
+      "run": "s=$(mktemp -d) && cp -R labs/m23/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_practical_contract.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^([0-9]+ warnings? *, *)?6 errors in "
+      },
+      "hint": "Six cases should stop at setup (six errors, none passed) until deliverables/purchasing/profiles/erp.toml exists and is finished. A different count means the contract module imports a different set of tests."
+    },
+    {
+      "id": "m23-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the ERP, the interview, the profile, the contract, the reading of the ERP, the baselines, the acceptance test and the plan all pass",
+      "run": "labs/m23/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m23-capstone"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a count that differs from the seeded ERP or a rule the acceptance test does not meet."
+    },
+    {
+      "id": "m23-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m23/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m23-capstone"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (a fault left on in the practice ERP). Stop and restart make m23-mocks."
+    },
+    {
+      "id": "m23-solution-pure-tests-pass",
+      "describe": "the pure reference tests (the acceptance rules, the plan rules, the measures, the self-assessment, the profiles and the mapping of module 22) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m23/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && FDE_LAB_ROOT=$L PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_practical_accept.py app/tests/test_practical_plan.py app/tests/test_practical_measures.py app/tests/test_practical_score.py app/tests/test_reuse_profile.py app/tests/test_reuse_mapping.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m23-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m23/start m23/solution m22/start m22/solution m21/start m21/solution m20/start m20/solution m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m(1[5-9]|2[0-3])/(start|solution)"
+      },
+      "hint": "Run: make restore-m23 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m23-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8611 8612 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

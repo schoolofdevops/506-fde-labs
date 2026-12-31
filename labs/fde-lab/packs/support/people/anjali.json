@@ -1,0 +1,76 @@
+{
+  "person": "anjali",
+  "name": "Anjali",
+  "role": "VP of support at Corvane Software (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Please ask about something specific."
+  ],
+  "facts": [
+    {
+      "id": "role",
+      "triggers": [
+        "role|job|responsible"
+      ],
+      "answer": "I am the VP of support. Forty people report to me, in three shifts."
+    },
+    {
+      "id": "volume",
+      "triggers": [
+        "volume|many|month"
+      ],
+      "answer": "We get about 8,000 tickets a month. Roughly a quarter are password and access questions."
+    },
+    {
+      "id": "ceo_goal",
+      "triggers": [
+        "ceo|chief|executive"
+      ],
+      "answer": "Our CEO read about AI agents and wants half of our tickets resolved by one. She has not said how."
+    },
+    {
+      "id": "real_deadline",
+      "triggers": [
+        "friday|deadline|urgent|date"
+      ],
+      "answer": "Friday is only when the CEO asked. The date that matters is the backlog review on the 20th, when I must show the leadership team a plan for the backlog."
+    },
+    {
+      "id": "no_baseline",
+      "after": [
+        "ceo_goal"
+      ],
+      "triggers": [
+        "half|50|fifty|percent|baseline|target|measure"
+      ],
+      "answer": "Fifty percent is her number. We have never measured how many tickets get resolved today without a person, so there is no baseline to compare with."
+    },
+    {
+      "id": "decision_maker",
+      "triggers": [
+        "decide|decision|sign|approve|budget|authority"
+      ],
+      "answer": "The CEO sets the goal. I decide what my team uses, and I sign any pilot. The budget is mine."
+    },
+    {
+      "id": "champion_note",
+      "triggers": [
+        "push|advocate|champion|supporter|enthusiast"
+      ],
+      "answer": "Tomas. He has asked for something like this for a year, and the other analysts listen to him."
+    },
+    {
+      "id": "blocker_note",
+      "triggers": [
+        "block|veto|risk|worry|concern"
+      ],
+      "answer": "Farah, our security lead, can stop any project that touches customer records. I would talk to her early."
+    },
+    {
+      "id": "first_category",
+      "triggers": [
+        "categor|start|first|easy"
+      ],
+      "answer": "Password and access resets are the easy ones. Billing disputes are the ones I worry about."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "synthetic": true,
+  "note": "Three past tickets with their event history. All data is synthetic.",
+  "tickets": [
+    {
+      "id": "TKT-48213",
+      "customer": "CUS-1042",
+      "subject": "Cannot export invoices to CSV",
+      "events": [
+        {
+          "ts": "2026-10-05T08:12:00Z",
+          "kind": "intake",
+          "system": "ticketing",
+          "action": "new ticket arrives by email",
+          "minutes": 0
+        },
+        {
+          "ts": "2026-10-05T08:12:00Z",
+          "kind": "wait",
+          "system": "ticketing",
+          "action": "waits in the queue",
+          "minutes": 95
+        },
+        {
+          "ts": "2026-10-05T09:47:00Z",
+          "kind": "lookup",
+          "system": "ticketing",
+          "action": "analyst reads the ticket and past tickets from this customer",
+          "minutes": 6
+        },
+        {
+          "ts": "2026-10-05T09:53:00Z",
+          "kind": "lookup",
+          "system": "entitlements",
+          "action": "analyst checks the customer's plan in the customer database",
+          "minutes": 7
+        },
+        {
+          "ts": "2026-10-05T10:00:00Z",
+          "kind": "lookup",
+          "system": "wiki",
+          "action": "analyst finds the runbook for CSV export and copies the steps",
+          "minutes": 9
+        },
+        {
+          "ts": "2026-10-05T10:09:00Z",
+          "kind": "reply",
+          "system": "ticketing",
+          "action": "analyst writes the reply",
+          "minutes": 5
+        },
+        {
+          "ts": "2026-10-05T10:14:00Z",
+          "kind": "wait",
+          "system": "ticketing",
+          "action": "waits for the customer to answer",
+          "minutes": 180
+        },
+        {
+          "ts": "2026-10-05T13:14:00Z",
+          "kind": "close",
+          "system": "ticketing",
+          "action": "customer confirms, ticket closed",
+          "minutes": 0
+        }
+      ]
+    },
+    {
+      "id": "TKT-48377",
+      "customer": "CUS-2210",
+      "subject": "Two users locked out after single sign-on change",
+      "events": [
+        {
+          "ts": "2026-10-06T08:25:00Z",
+          "kind": "intake",
+          "system": "ticketing",
+          "action": "new ticket arrives by chat",
+          "minutes": 0
+        },
+        {
+          "ts": "2026-10-06T08:25:00Z",
+          "kind": "wait",
+          "system": "ticketing",
+          "action": "waits in the queue",
+          "minutes": 40
+        },
+        {
+          "ts": "2026-10-06T09:05:00Z",
+          "kind": "lookup",
+          "system": "ticketing",
+          "action": "analyst reads the ticket and past tickets from this customer",
+          "minutes": 5
+        },
+        {
+          "ts": "2026-10-06T09:10:00Z",
+          "kind": "lookup",
+          "system": "entitlements",
+          "action": "analyst checks that single sign-on is part of the plan",
+          "minutes": 8
+        },
+        {
+          "ts": "2026-10-06T09:18:00Z",
+          "kind": "lookup",
+          "system": "wiki",
+          "action": "analyst finds two runbooks that disagree and asks a colleague which is current",
+          "minutes": 14
+        },
+        {
+          "ts": "2026-10-06T09:32:00Z",
+          "kind": "reply",
+          "system": "ticketing",
+          "action": "analyst writes the reply",
+          "minutes": 6
+        },
+        {
+          "ts": "2026-10-06T09:38:00Z",
+          "kind": "reopen",
+          "system": "ticketing",
+          "action": "customer replies that the fix did not work",
+          "minutes": 300
+        },
+        {
+          "ts": "2026-10-06T14:38:00Z",
+          "kind": "lookup",
+          "system": "wiki",
+          "action": "analyst finds the newer runbook and copies the steps",
+          "minutes": 10
+        },
+        {
+          "ts": "2026-10-06T14:48:00Z",
+          "kind": "reply",
+          "system": "ticketing",
+          "action": "analyst writes a second reply",
+          "minutes": 4
+        },
+        {
+          "ts": "2026-10-06T14:52:00Z",
+          "kind": "close",
+          "system": "ticketing",
+          "action": "customer confirms, ticket closed",
+          "minutes": 0
+        }
+      ]
+    },
+    {
+      "id": "TKT-48590",
+      "customer": "CUS-0877",
+      "subject": "Question about overage charge on the invoice",
+      "events": [
+        {
+          "ts": "2026-10-07T08:38:00Z",
+          "kind": "intake",
+          "system": "ticketing",
+          "action": "new ticket arrives by email",
+          "minutes": 0
+        },
+        {
+          "ts": "2026-10-07T08:38:00Z",
+          "kind": "wait",
+          "system": "ticketing",
+          "action": "waits in the queue",
+          "minutes": 210
+        },
+        {
+          "ts": "2026-10-07T12:08:00Z",
+          "kind": "lookup",
+          "system": "ticketing",
+          "action": "analyst reads the ticket and past tickets from this customer",
+          "minutes": 4
+        },
+        {
+          "ts": "2026-10-07T12:12:00Z",
+          "kind": "lookup",
+          "system": "entitlements",
+          "action": "analyst checks the plan limits and the usage figures",
+          "minutes": 12
+        },
+        {
+          "ts": "2026-10-07T12:24:00Z",
+          "kind": "lookup",
+          "system": "wiki",
+          "action": "analyst finds the billing runbook; part of it is restricted and the analyst asks a lead",
+          "minutes": 11
+        },
+        {
+          "ts": "2026-10-07T12:35:00Z",
+          "kind": "reply",
+          "system": "ticketing",
+          "action": "analyst writes the reply",
+          "minutes": 5
+        },
+        {
+          "ts": "2026-10-07T12:40:00Z",
+          "kind": "wait",
+          "system": "ticketing",
+          "action": "waits for the customer to answer",
+          "minutes": 120
+        },
+        {
+          "ts": "2026-10-07T14:40:00Z",
+          "kind": "close",
+          "system": "ticketing",
+          "action": "customer confirms, ticket closed",
+          "minutes": 0
+        }
+      ]
+    }
+  ]
+}

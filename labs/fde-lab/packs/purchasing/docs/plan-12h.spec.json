@@ -1,0 +1,18 @@
+{
+  "kind": "plan-12h",
+  "title": "Twelve-hour plan",
+  "fields": [
+    {
+      "label": "Hours against tasks",
+      "hint": "The five blocks of the twelve hours, each with the task you will do and the hours you give it; the hours must add up to 12"
+    },
+    {
+      "label": "Reused component",
+      "hint": "One component from the Corvane engagement that you will reuse, named plainly"
+    },
+    {
+      "label": "Where reuse stops",
+      "hint": "What that component does not carry for this customer, found by running it on the new source"
+    }
+  ]
+}

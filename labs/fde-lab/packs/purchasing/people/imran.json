@@ -1,0 +1,53 @@
+{
+  "person": "imran",
+  "name": "Imran",
+  "role": "Buyer at Marlow Pumps (synthetic)",
+  "fallback": [
+    "I am not sure what you mean. Ask me about one thing at a time and I will tell you what I know."
+  ],
+  "facts": [
+    {
+      "id": "day",
+      "topic": "his day",
+      "triggers": ["day|morning|routine|typical"],
+      "answer": "I open the ERP at seven, go through the low-stock list, and spend the rest of the morning on the phone with suppliers. The afternoon is for the weekly orders."
+    },
+    {
+      "id": "decision",
+      "topic": "the decision that hurts",
+      "triggers": ["decision|reorder|stockout|hurt|painful|problem"],
+      "answer": "The decision that costs us is the weekly reorder: which parts to order, how many, and whether to pay to rush one. Last quarter three assembly lines stopped because we ran out of a part we had already ordered, or thought we had."
+    },
+    {
+      "id": "delays",
+      "topic": "late orders",
+      "after": ["decision"],
+      "triggers": ["late|delay|slip|promise|truck"],
+      "answer": "Suppliers slip. I usually learn that an order is late when the truck does not come. Then I rush it by phone, and a rush costs extra."
+    },
+    {
+      "id": "units",
+      "topic": "how quantities are counted",
+      "triggers": ["unit|case|piece|pack|convert|quantity|count|sheet"],
+      "answer": "The supplier sheet counts in cases, and most of our purchase orders are written in cases. The warehouse counts in pieces. A case of seals is twelve pieces, a case of bearings is twenty. I do the sum in my head, and I have got it wrong before."
+    },
+    {
+      "id": "budget",
+      "topic": "the money limit",
+      "triggers": ["budget|limit|spend|money|cap|signature|afford|approve"],
+      "answer": "I can commit up to 400,000 rupees a week without the director's signature. Above that I need it. And nothing is bought by itself: I press the button."
+    },
+    {
+      "id": "data_rule",
+      "topic": "where supplier data may go",
+      "triggers": ["data|share|confidential|price|external|cloud|contract"],
+      "answer": "Our supplier contracts say price lists do not leave our network. Anything that sends supplier prices to an outside service is a conversation with legal first."
+    },
+    {
+      "id": "success",
+      "topic": "what would convince him",
+      "triggers": ["success|prove|accept|improve|convince|good"],
+      "answer": "I will call it working if fewer lines stop for lack of a part and I spend no more on rush orders. I want to see that on last month's numbers before I trust it."
+    }
+  ]
+}

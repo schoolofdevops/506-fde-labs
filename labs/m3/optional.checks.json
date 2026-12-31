@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "id": "m3-recap-examples",
+      "describe": "the examples file holds a weak and a strong recap with reasons",
+      "run": "cat labs/fde-lab/packs/shipments/solutions/recap-examples.md",
+      "assert": { "matches": "Why it is weak[\\s\\S]*Why it is strong" }
+    },
+    {
+      "id": "m3-gap-assessment-empty-rejected",
+      "describe": "an empty gap assessment is rejected",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs; cp -R labs/fde-lab/packs/shipments $s/packs/; cd labs/fde-lab && FDE_LAB_ROOT=$s uv run fde doc new gap-assessment shipments >/dev/null && FDE_LAB_ROOT=$s uv run fde doc check gap-assessment shipments; rm -rf $s",
+      "assert": { "contains": "FAIL doc-gap-assessment" }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "decision_words": [
+    "reorder",
+    "expedite",
+    "rush"
+  ],
+  "measures": [
+    "stockout item-days",
+    "expedited purchase orders"
+  ],
+  "pack_word": "case",
+  "piece_words": [
+    "piece",
+    "pieces",
+    "each"
+  ],
+  "budget_figure": 400000,
+  "target_words": [
+    "at most",
+    "no more than"
+  ],
+  "plan": {
+    "blocks": 5,
+    "hours": 12,
+    "min_task_words": 4,
+    "components": [
+      "profile",
+      "reader",
+      "contract test",
+      "mapping",
+      "interview",
+      "doc check",
+      "connector",
+      "evidence"
+    ]
+  },
+  "promise_pattern": "\\b(eliminat\\w*|guarantee\\w*|never|zero stockouts?|no stockouts?)\\b"
+}

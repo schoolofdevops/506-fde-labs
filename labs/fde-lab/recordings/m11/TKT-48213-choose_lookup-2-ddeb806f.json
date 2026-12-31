@@ -1,0 +1,63 @@
+{
+  "task": "choose_lookup",
+  "ticket_id": "TKT-48213",
+  "note": "A usable answer.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-48213",
+      "subject": "Cannot export invoices to CSV",
+      "category": "data_export"
+    },
+    "tools": [
+      {
+        "name": "get_entitlement",
+        "description": "The plan of the customer on this ticket: seats, support tier and export allowance.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "search_articles",
+        "description": "The help articles that match this ticket, each with its authority and effective date.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      },
+      {
+        "name": "find_past_resolutions",
+        "description": "How earlier tickets of the same kind were closed. The weakest kind of source.",
+        "arguments": {
+          "ticket_id": "the id of the ticket being worked on, such as TKT-48213"
+        }
+      }
+    ],
+    "seen": [
+      {
+        "tool": "search_articles",
+        "arguments": {
+          "ticket_id": "TKT-48213"
+        },
+        "found": [
+          {
+            "id": "ev-documents-1",
+            "ref": "DOC-102",
+            "title": "Export limits by plan",
+            "authority": "policy",
+            "effective_date": "2026-03-01"
+          },
+          {
+            "id": "ev-documents-2",
+            "ref": "DOC-101",
+            "title": "Exporting invoices to CSV",
+            "authority": "runbook",
+            "effective_date": "2026-09-01"
+          }
+        ]
+      }
+    ]
+  },
+  "output": "{\"tool\": \"get_entitlement\", \"arguments\": {\"ticket_id\": \"TKT-48213\"}}",
+  "prompt_tokens": 345,
+  "completion_tokens": 17,
+  "latency_ms": 333
+}

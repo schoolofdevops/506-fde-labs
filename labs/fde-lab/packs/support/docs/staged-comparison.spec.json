@@ -1,0 +1,48 @@
+{
+  "kind": "staged-comparison",
+  "title": "Staged comparison",
+  "fields": [
+    {
+      "label": "Question",
+      "hint": "The one question the next four weeks answer, as a comparison of two groups in the same weeks"
+    },
+    {
+      "label": "Groups and weeks",
+      "hint": "Who is shown the assist in which week, by name or by group, and who waits. Each person or group moves once, and the order is written down before week 1"
+    },
+    {
+      "label": "What is compared",
+      "hint": "Eligible cases only, like with like by case type and experience level. Say what is held the same"
+    },
+    {
+      "label": "Measures and denominators",
+      "hint": "Each measure with the count it is taken out of: opened the draft out of drafts shown, finished out of cases, reopened out of finished cases. Say the smallest number of cases you need before you print a percentage"
+    },
+    {
+      "label": "What would change the plan",
+      "hint": "What you will see that makes you stop, move a group sooner or wait longer, and who decides"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named person who owns the comparison"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date you look at the first results, as YYYY-MM-DD"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    },
+    {
+      "pattern": "\\b(refus\\w* to (use|adopt|try)|resist\\w*|stubborn\\w*|untrained|poorly trained|not trained|ignor\\w* the (tool|assist|drafts?)|won'?t use|will not use|unwilling|failed to adopt|user error|bad habits|set in their ways)\\b",
+      "reason": "contains wording that blames the customer's team for not using the assist"
+    },
+    {
+      "pattern": "\\b(because of the (assist|drafts?|tool)|thanks to the (assist|drafts?|tool)|proves? (that )?the (assist|drafts?|tool) (works?|helps?|caused|reduces?|improves?|saves?))\\b",
+      "reason": "claims that the assist is the reason for a change, which a comparison of this kind cannot show"
+    }
+  ]
+}

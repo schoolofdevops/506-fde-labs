@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "id": "m5-reviewer-load",
+      "describe": "the reviewer query shows that almost every integrations ticket still needs a person",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; docker compose exec -T postgres psql -U lab -d fde < ../m5/solution/03_reviewer_load.sql; make db-down >/dev/null 2>&1",
+      "assert": { "matches": "integrations\\s*\\|\\s*893\\s*\\|\\s*3\\.4\\s*\\|\\s*96\\.6" }
+    },
+    {
+      "id": "m5-ten-raw-tickets",
+      "describe": "ten raw integrations tickets are listed with the teams they were handed to",
+      "run": "cd labs/fde-lab && make db-up >/dev/null 2>&1; docker compose exec -T postgres psql -U lab -d fde < ../m5/solution/04_ten_tickets.sql; make db-down >/dev/null 2>&1",
+      "assert": { "matches": "TKT-44078[\\s\\S]*\\(10 rows\\)" }
+    }
+  ]
+}

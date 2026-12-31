@@ -1,0 +1,3 @@
+{
+  "ownership": {"requires": {"kind": "ownership"}, "reveal": "solutions/ownership-reference.md"}
+}

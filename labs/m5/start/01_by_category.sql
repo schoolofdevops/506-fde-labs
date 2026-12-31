@@ -1,0 +1,2 @@
+-- 01_by_category
+-- Write one SELECT below and end it with a semicolon. The lab page tells you what to select.

@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "id": "m7-message-opens-the-lab",
+      "describe": "the IT administrator's message opens the lab and names the security lead's two requests",
+      "run": "cd labs/fde-lab && uv run fde message support inherited-app",
+      "assert": {
+        "matches": "Kenji[\\s\\S]*Farah[\\s\\S]*drawing of where the data goes"
+      }
+    },
+    {
+      "id": "m7-first-run-stops-on-the-wrong-name",
+      "describe": "in a scratch copy of the starting app, the README command stops with a KeyError that names TICKETING_BASE_URL, and the app starts once app/.env exists",
+      "run": "labs/m7/first_run_check.sh",
+      "assert": {
+        "contains": "PASS first-run"
+      }
+    },
+    {
+      "id": "m7-inherited-app-tests",
+      "describe": "the tests that came with the inherited app pass",
+      "run": "cd labs/fde-lab && uv run pytest app/tests",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    },
+    {
+      "id": "m7-trace-one-ticket",
+      "describe": "one request with a known correlation id leaves four log lines in two services, in time order",
+      "run": "labs/m7/with_services.sh uv run python scripts/trace_ticket.py TKT-48377 --id check-trace-$$-$(date +%s)",
+      "assert": {
+        "matches": "PASS trace-ticket: 4 log lines from 2 services carry the id check-trace-"
+      }
+    },
+    {
+      "id": "m7-core-flow",
+      "describe": "in a scratch copy: the stale README and missing documents are refused, a diagram that does not draw its boundaries is refused, the reference work passes",
+      "run": "labs/m7/flow_check.sh",
+      "assert": {
+        "contains": "PASS m7-flow"
+      }
+    },
+    {
+      "id": "m7-reference-data-flow-names-its-boundaries",
+      "describe": "the reference data flow is a mermaid drawing with subgraphs and lists the three boundaries by name",
+      "run": "cat labs/m7/solution/data-flow.md",
+      "assert": {
+        "matches": "mermaid[\\s\\S]*subgraph[\\s\\S]*Trust boundaries[\\s\\S]*Caller[\\s\\S]*Application host[\\s\\S]*Ticketing system"
+      }
+    },
+    {
+      "id": "m7-check-skips-when-nothing-runs",
+      "describe": "the check cannot tell, and says so with exit 2, when the sandbox API and the app are not running",
+      "run": "cd labs/fde-lab && FDE_PORT_OVERRIDES=app=1,ticketing=1 uv run python scripts/check_m7.py core",
+      "assert": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "m7-kit-tests",
+      "describe": "the lab kit's own tests still pass",
+      "run": "cd labs/fde-lab && uv run pytest",
+      "assert": {
+        "matches": "^\\d+ passed"
+      }
+    }
+  ]
+}

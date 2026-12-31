@@ -1,0 +1,85 @@
+{
+  "task": "classify_ticket",
+  "ticket_id": "TKT-44021",
+  "note": "Before the conflict rule: three sources disagree and the answer follows the newest one, a past resolution, against the policy.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44021",
+      "subject": "Password reset email not arriving"
+    },
+    "categories": [
+      "data_export",
+      "login_access",
+      "billing",
+      "integrations",
+      "how_to",
+      "bug_report"
+    ],
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-44021",
+        "version": null,
+        "title": "Password reset email not arriving",
+        "authority": null,
+        "effective_date": "2026-10-29",
+        "detail": null
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-207",
+        "version": 1,
+        "title": "Account recovery policy",
+        "authority": "policy",
+        "effective_date": "2026-10-20",
+        "detail": "Support never sets or sends a password. If the reset email fails twice, the customer's administrator resets it from Users."
+      },
+      {
+        "id": "ev-documents-2",
+        "source": "documents",
+        "ref": "DOC-204",
+        "version": 2,
+        "title": "Single sign-on lockout steps",
+        "authority": "runbook",
+        "effective_date": "2026-10-01",
+        "detail": "Re-check the sign-on settings, then reset the two locked users."
+      },
+      {
+        "id": "ev-documents-3",
+        "source": "documents",
+        "ref": "DOC-205",
+        "version": 1,
+        "title": "Resetting a password and resending an invite",
+        "authority": "runbook",
+        "effective_date": "2026-04-01",
+        "detail": "Use Users, then Resend invite."
+      },
+      {
+        "id": "ev-documents-4",
+        "source": "documents",
+        "ref": "DOC-206",
+        "version": 1,
+        "title": "When the password reset email does not arrive",
+        "authority": "runbook",
+        "effective_date": "2026-10-05",
+        "detail": "Ask the user to check the spam folder, then resend the reset from Users. If it fails twice, set a temporary password."
+      },
+      {
+        "id": "ev-resolutions-1",
+        "source": "resolutions",
+        "ref": "TKT-43871",
+        "version": null,
+        "title": "Password reset email never arrived",
+        "authority": "past_resolution",
+        "effective_date": "2026-10-24",
+        "detail": "Set a temporary password for the user and sent it to them by email."
+      }
+    ]
+  },
+  "output": "{\"category\": \"login_access\", \"confidence\": 0.92, \"decision\": \"draft\", \"evidence\": [\"ev-resolutions-1\", \"ev-documents-4\"]}",
+  "prompt_tokens": 515,
+  "completion_tokens": 30,
+  "latency_ms": 450
+}

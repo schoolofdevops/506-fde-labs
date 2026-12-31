@@ -1,0 +1,44 @@
+{
+  "kind": "handover-note",
+  "title": "Handover note",
+  "fields": [
+    {
+      "label": "What is handed over",
+      "hint": "What Corvane now runs, in a few lines, and what stays with Quillstone"
+    },
+    {
+      "label": "Ongoing costs",
+      "hint": "The recurring cost Corvane agrees to carry, as the business case of module 20 prints it, and who approves it each month"
+    },
+    {
+      "label": "Maintenance",
+      "hint": "What has to be done regularly, who does it, and how often: sources refreshed, assumptions reviewed, the drill run again"
+    },
+    {
+      "label": "Escalation routes",
+      "hint": "Who is called, in what order, for which kind of problem; the vendor's part and its hours"
+    },
+    {
+      "label": "Unresolved risks",
+      "hint": "Each known weakness, who owns it and when it is looked at again"
+    },
+    {
+      "label": "Owner",
+      "hint": "One named Corvane person who owns this note"
+    },
+    {
+      "label": "Review date",
+      "hint": "The date the note is read again, as YYYY-MM-DD"
+    }
+  ],
+  "forbid": [
+    {
+      "pattern": "\\b(careless|negligent|incompetent|lazy|stupid|their fault|his fault|her fault|your fault|blame[ds]?|should have known)\\b",
+      "reason": "contains wording that blames a person or a team"
+    },
+    {
+      "pattern": "\\b(will save|will pay for itself|risk[- ]free)\\b",
+      "reason": "promises a saving, which a projection from assumptions cannot do"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "id": "m4-vague-then-concrete",
+      "describe": "a vague question to Anjali gets a non-answer and a concrete one gets the first-category fact",
+      "run": "s=$(mktemp -d); mkdir -p $s/packs; cp -R labs/fde-lab/packs/support $s/packs/; cd labs/fde-lab && export FDE_LAB_ROOT=$s && uv run fde ask support anjali 'Tell me about the AI agent idea' && uv run fde ask support anjali 'Which category of ticket should we start with first?'; rm -rf $s",
+      "assert": { "matches": "not sure what you mean[\\s\\S]*Billing disputes" }
+    },
+    {
+      "id": "m4-transcript-names-every-person",
+      "describe": "the transcript has a section for each of the five people",
+      "run": "cd labs/fde-lab && uv run fde transcript support first-meeting",
+      "assert": { "matches": "--- Anjali ---[\\s\\S]*--- Tomas ---[\\s\\S]*--- Kenji ---[\\s\\S]*--- Farah ---[\\s\\S]*--- Dmitri ---" }
+    }
+  ]
+}

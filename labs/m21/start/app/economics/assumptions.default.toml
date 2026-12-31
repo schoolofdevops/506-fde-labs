@@ -1,0 +1,41 @@
+# Assumptions for the business case of the assist. Edit the [expected] table first; [low] and [high] bracket it.
+# SYNTHETIC: the expected values are the course outline's worked exercise, not Corvane's figures. Money is in Indian rupees (INR).
+# Percentages are written as whole percents: 60 means 60%. Save the file, then run:  uv run python -m app.economics cost
+
+[shared]
+tickets_per_month = 8000     # tickets the support team receives in a month
+eligible_per_month = 3000    # tickets where the assist could offer a draft
+fixed_monthly_cost = 25000   # INR a month to run the assist, whether or not anyone uses it
+
+[low]                        # every assumption at its worst, together
+adoption = 30                # % of eligible tickets where an analyst acts on a draft
+acceptance = 50              # % of those attempts that are accepted
+minutes_saved = 3            # minutes saved per accepted draft, after review
+minutes_lost = 2             # minutes added by a rejected attempt
+hourly_rate = 700            # INR, what an analyst hour costs the customer
+cost_per_attempt = 12        # INR charged per attempt
+reopen_rate = 10             # % of accepted drafts that come back
+rework_minutes = 20          # minutes to redo a reopened case
+cash_share = 0               # % of the value of released hours that becomes money
+
+[expected]
+adoption = 60
+acceptance = 75
+minutes_saved = 4
+minutes_lost = 1
+hourly_rate = 900
+cost_per_attempt = 8
+reopen_rate = 0              # the outline's exercise has no reopens
+rework_minutes = 20
+cash_share = 25              # nobody at Corvane has agreed to turn any hour into money
+
+[high]
+adoption = 80
+acceptance = 85
+minutes_saved = 5
+minutes_lost = 1
+hourly_rate = 1000
+cost_per_attempt = 6
+reopen_rate = 0
+rework_minutes = 20
+cash_share = 50

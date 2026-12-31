@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m21-message-opens-the-lab",
+      "describe": "the VP of support's message opens the lab: a runbook Kenji can follow without the vendor, who owns what at Corvane, and one pack with what is missing listed as missing",
+      "run": "cd labs/fde-lab && uv run fde message support handover",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*First, a runbook Kenji can follow[\\s\\S]*Second, who owns what[\\s\\S]*Third, one pack[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/handover.md is missing."
+    },
+    {
+      "id": "m21-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting function, the runbook template, the permission table and the document kinds pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m21.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m21-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files with the starter runbook and the starting ownership rows, from a cold start, the data loads, and the tests, the runbook, the reverse demo, the ownership table and the pack do not pass yet",
+      "run": "labs/m21/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m21-handover: not yet right: tests, runbook, drill, ownership, pack"
+      },
+      "hint": "The starting files should fail exactly these five parts and pass the load. If another part fails, a supplied file is broken; if one of these passes, the file the learner writes already holds its answer: compare labs/m21/start with labs/m21/solution."
+    },
+    {
+      "id": "m21-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the runbook reader and the permission table, the ownership table and the pack, the business case, the funnel, the block order and report of module 18, the spans of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m21/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_handover_runbook.py app/tests/test_handover_ownership.py app/tests/test_economics_rules.py app/tests/test_economics_model.py app/tests/test_economics_measured.py app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_timeline.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/handover/ in the starting files is broken."
+    },
+    {
+      "id": "m21-start-rule-tests-fail",
+      "describe": "the starting rule tests fail 9 of 13: the starting function says every step can be run by every role",
+      "run": "s=$(mktemp -d) && cp -R labs/m21/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_handover_rules.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^9 failed, 4 passed"
+      },
+      "hint": "9 tests should fail until refusal is written. A different count means a test or the starting function changed."
+    },
+    {
+      "id": "m21-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the data, the runbook, the reverse demo, the ownership table and the pack all pass",
+      "run": "labs/m21/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m21-handover"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a step the drill could not run or an owner who works for Quillstone."
+    },
+    {
+      "id": "m21-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m21/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m21-handover"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (a revoked user, generation switched off, a release stage, a failure that was not put back). Run: make m21-migrate and restart make m21-mocks."
+    },
+    {
+      "id": "m21-solution-pure-tests-pass",
+      "describe": "the pure reference tests (can a role run a step, the runbook and the permission table, the ownership table and the pack, the business case, the funnel, the block order and report of module 18, the stale-copy rules of module 17, the spans and report of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m21/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_handover_rules.py app/tests/test_handover_runbook.py app/tests/test_handover_ownership.py app/tests/test_economics_rules.py app/tests/test_economics_model.py app/tests/test_economics_measured.py app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_rules.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_rules.py app/tests/test_incident_timeline.py app/tests/test_incident_health.py app/tests/test_observe_rules.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m21-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m21/start m21/solution m20/start m20/solution m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m(1[5-9]|2[01])/(start|solution)"
+      },
+      "hint": "Run: make restore-m21 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m21-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

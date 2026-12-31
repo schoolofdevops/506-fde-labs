@@ -1,0 +1,35 @@
+# An example of how a hosted CI service could call the release gate. It is shown and explained in the lab; nothing requires it,
+# and the course does not run it. The syntax is that of GitHub Actions; other services have the same parts.
+name: release-gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: lab          # synthetic local lab values, not real credentials
+          POSTGRES_PASSWORD: lab
+          POSTGRES_DB: fde
+        ports: ["5460:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lab" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Start the practice services and the page
+        working-directory: labs/fde-lab
+        run: |
+          uv run python -m mocks.run ticketing model &
+          make m15-migrate
+          RELEASE_CONTROL=on uv run uvicorn app.main:app --port 8600 --log-level warning &
+          sleep 5
+          uv run python -m app.connector sync --full
+      - name: Release gate
+        working-directory: labs/fde-lab
+        run: sh release/ci.sh

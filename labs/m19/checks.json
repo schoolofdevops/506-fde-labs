@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "id": "m19-message-opens-the-lab",
+      "describe": "the VP of support's message opens the lab: adoption with the count behind every number, whether the work is better compared like with like, and what to do next",
+      "run": "cd labs/fde-lab && uv run fde message support metrics",
+      "assert": {
+        "matches": "Anjali[\\s\\S]*First, adoption[\\s\\S]*Second, whether the work is better[\\s\\S]*Third, what we do next[\\s\\S]*Use the sandbox"
+      },
+      "hint": "Run the command from the repository root. If it says there is no such message, labs/fde-lab/packs/support/messages/metrics.md is missing."
+    },
+    {
+      "id": "m19-kit-tests",
+      "describe": "the kit's tests for the check script, the restore points, the starting function, the seeded practice weeks and the document kinds pass (exit code 0, no failed test)",
+      "run": "cd labs/fde-lab && out=$(uv run pytest tests/test_m19.py 2>&1); rc=$?; echo \"$out\" | tail -1; echo \"pytest-exit $rc\"",
+      "assert": {
+        "matches": "\\d+ passed[^\\n]*\\npytest-exit 0$",
+        "absent": "failed"
+      },
+      "hint": "Read the first failing test: it names the file or the Makefile target that is out of step with the others."
+    },
+    {
+      "id": "m19-start-breaks-the-way-the-lab-shows",
+      "describe": "in a scratch copy of the starting files, from a cold start, the data loads, and the tests, the funnel with small samples, the comparison and the report do not pass yet",
+      "run": "labs/m19/run_check.sh start core; true",
+      "assert": {
+        "contains": "FAIL m19-metrics: not yet right: tests, funnel, compare, report"
+      },
+      "hint": "The starting files should fail exactly these four parts. If another part fails, a supplied file is broken; if one of these passes, the file the learner writes already holds its answer: compare labs/m19/start with labs/m19/solution."
+    },
+    {
+      "id": "m19-start-tests-without-gaps-pass",
+      "describe": "the starting tests that need nothing the learner writes (the funnel and comparison with a reference rate, the seeded practice weeks, the block order, the report and the spans of earlier modules) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m19/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_timeline.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests must pass before the learner writes anything: a failure here means a supplied file in app/metrics/ in the starting files is broken, or the practice file changed."
+    },
+    {
+      "id": "m19-start-rate-tests-fail",
+      "describe": "the starting rate tests fail 4 of 11: the starting function always prints a percentage and fails on no cases",
+      "run": "s=$(mktemp -d) && cp -R labs/m19/start/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_metrics_rates.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^4 failed, 7 passed"
+      },
+      "hint": "4 tests should fail until describe is written. A different count means a test or the starting function changed."
+    },
+    {
+      "id": "m19-solution-passes",
+      "describe": "in a scratch copy of the reference files the tests, the data, the funnel, the comparison and the report all pass",
+      "run": "labs/m19/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m19-metrics"
+      },
+      "hint": "Read the FAIL lines above the last line: each names the part and what it found, such as a funnel count that differs from what was loaded or a report that quotes a count the commands do not print."
+    },
+    {
+      "id": "m19-solution-passes-again",
+      "describe": "the same check from a cold start a second time gives the same answer",
+      "run": "labs/m19/run_check.sh solution core",
+      "assert": {
+        "contains": "PASS m19-metrics"
+      },
+      "hint": "A check that passes once and fails the second time leaves state behind (stored sessions, practice cases, a release stage, generation switched off). Run: make m19-migrate and restart make m19-mocks."
+    },
+    {
+      "id": "m19-solution-pure-tests-pass",
+      "describe": "the pure reference tests (the rate, the funnel and comparison, the practice weeks, the block order and report of module 18, the stale-copy rules and timeline of module 17, the spans and report of module 16) pass with nothing running",
+      "run": "s=$(mktemp -d) && cp -R labs/m19/solution/app $s/app && L=$PWD/labs/fde-lab && (cd $s && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$s:$L uv run --project $L python -m pytest app/tests/test_metrics_rates.py app/tests/test_metrics_report.py app/tests/test_metrics_data.py app/tests/test_adoption_rules.py app/tests/test_adoption_layout.py app/tests/test_adoption_report.py app/tests/test_incident_rules.py app/tests/test_incident_timeline.py app/tests/test_incident_health.py app/tests/test_observe_rules.py app/tests/test_observe_tracing.py app/tests/test_observe_report.py app/tests/test_observe_privacy.py app/tests/test_observe_meter.py -q --tb=no -p no:cacheprovider 2>&1 | tail -1); rm -rf \"${s:?}\"",
+      "assert": {
+        "matches": "^\\d+ passed",
+        "absent": "failed"
+      },
+      "hint": "These tests need no database. A failure means a rule or a pure function in the reference files is wrong."
+    },
+    {
+      "id": "m19-live-app-is-a-starting-state",
+      "describe": "the app in labs/fde-lab/app is a module's starting state, so the next learner starts clean",
+      "run": "cd labs/fde-lab && for t in m19/start m19/solution m18/start m18/solution m17/start m17/solution m16/start m16/solution m15/start m15/solution; do if diff -rq -x __pycache__ -x .pytest_cache -x '*.pyc' -x .env app ../$t/app >/dev/null 2>&1; then echo \"app equals $t\"; fi; done; true",
+      "assert": {
+        "matches": "app equals m1[5-9]/(start|solution)"
+      },
+      "hint": "Run: make restore-m19 (from labs/fde-lab). The live app was left in an edited state."
+    },
+    {
+      "id": "m19-ports-are-free",
+      "describe": "after the checks nothing is left running on the ports of the lab",
+      "run": "for p in 5460 8600 8610 8613; do if (exec 3<>/dev/tcp/127.0.0.1/$p) 2>/dev/null; then echo \"busy $p\"; fi; done; echo done",
+      "assert": {
+        "contains": "done",
+        "absent": "busy"
+      },
+      "hint": "Stop the page and the practice services (Ctrl+C in their terminals), then run: docker compose down"
+    }
+  ]
+}

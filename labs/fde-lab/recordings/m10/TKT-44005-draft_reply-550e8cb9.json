@@ -1,0 +1,57 @@
+{
+  "task": "draft_reply",
+  "ticket_id": "TKT-44005",
+  "note": "Wrong on purpose: the classification names a category that is not in the list it was given.",
+  "payload": {
+    "ticket": {
+      "id": "TKT-44005",
+      "subject": "Scheduled export did not run"
+    },
+    "evidence": [
+      {
+        "id": "ev-ticketing-1",
+        "source": "ticketing",
+        "ref": "TKT-44005",
+        "version": null,
+        "title": "Scheduled export did not run",
+        "authority": null,
+        "effective_date": "2026-10-30",
+        "detail": null
+      },
+      {
+        "id": "ev-entitlements-1",
+        "source": "entitlements",
+        "ref": "CUS-2356",
+        "version": null,
+        "title": "Free plan",
+        "authority": null,
+        "effective_date": "2026-01-01",
+        "detail": "Plan free, 3 seats, community support. Exports: not included in this plan."
+      },
+      {
+        "id": "ev-documents-1",
+        "source": "documents",
+        "ref": "DOC-102",
+        "version": 1,
+        "title": "Export limits by plan",
+        "authority": "policy",
+        "effective_date": "2026-03-01",
+        "detail": "Free: no exports. Standard: 10 a day. Enterprise: no limit."
+      },
+      {
+        "id": "ev-documents-2",
+        "source": "documents",
+        "ref": "DOC-101",
+        "version": 3,
+        "title": "Exporting invoices to CSV",
+        "authority": "runbook",
+        "effective_date": "2026-10-20",
+        "detail": "Exports now run in the background and arrive by email."
+      }
+    ]
+  },
+  "output": "{\"body\": \"Thank you for writing in. Scheduled exports are not part of the Free plan: the plan includes no exports [ev-entitlements-1] [ev-documents-1]. If you need exports, the Standard plan allows 10 a day [ev-documents-1].\", \"citations\": [\"ev-entitlements-1\", \"ev-documents-1\"]}",
+  "prompt_tokens": 318,
+  "completion_tokens": 70,
+  "latency_ms": 810
+}

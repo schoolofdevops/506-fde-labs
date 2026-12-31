@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "m21-solution-plan-docs",
+      "describe": "in the reference files the reverse demo plan and the handover note pass their checks (every section filled, a date, no blame wording) and the pack lists the note as present",
+      "run": "labs/m21/run_check.sh solution plan",
+      "assert": {
+        "contains": "PASS m21-plan"
+      },
+      "hint": "Read the FAIL line: it names the section that is empty, the missing date or the document that is not there."
+    },
+    {
+      "id": "m21-solution-grant",
+      "describe": "with step 6 as the vendor wrote it, the drill fails for the administrator without a grant and passes with one narrow grant; a grant with a wildcard is refused; the vendor engineer passes the original step",
+      "run": "labs/m21/run_check.sh solution grant",
+      "assert": {
+        "contains": "PASS m21-grant"
+      },
+      "hint": "Read the FAIL line: it says whether the refusal, the grant or the vendor engineer's run did not behave."
+    }
+  ]
+}

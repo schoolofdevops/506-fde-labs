@@ -1,0 +1,13 @@
+{
+  "kind": "review-answers",
+  "title": "Architecture review answers",
+  "fields": [
+    {"label": "Identity", "hint": "How a caller is known, and what the application does not yet check"},
+    {"label": "Role mapping", "hint": "Which roles exist, who holds them, and how the customer's own groups map to them"},
+    {"label": "Data movement", "hint": "What leaves the application, to which hosts, and what stays inside"},
+    {"label": "Retention", "hint": "How long each kind of record is kept, and what removes it"},
+    {"label": "Model access", "hint": "Which models can be reached, who can switch them off, and what happens when they are off"},
+    {"label": "Secrets", "hint": "Each secret by name, where it is kept, and who can read it"},
+    {"label": "Support access", "hint": "How the vendor's staff get in during an incident, who approves it, and where it is recorded"}
+  ]
+}
